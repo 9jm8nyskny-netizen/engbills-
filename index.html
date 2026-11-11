@@ -95,7 +95,7 @@ const tn=id=>(terms.find(t=>t.id==id)||{}).name||'—';
 const opts=(a,sel,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>{const v=x.id??x,t=x.name??x;return `<option value="${esc(v)}" ${v==sel?'selected':''}>${esc(t)}</option>`}).join('');
 function showLogin(){$('#login').style.display='flex'}
 async function doLogin(n){try{await (n?createUserWithEmailAndPassword:signInWithEmailAndPassword)(A,$('#le').value.trim(),$('#lp').value)}catch(x){err(x)}}
-async function load(){const r=async c=>(await getDocs(collection(DB,c))).docs.map(d=>({id:d.id,...d.data()}));[inv,terms]=await Promise.all([r('invoices'),r('terms')]);inv.sort((a,b)=>b.pay_date.localeCompare(a.pay_date));terms.sort((a,b)=>(b.created||0)-(a.created||0))}
+async function load(){const r=async c=>(await getDocs(collection(DB,c))).docs.map(d=>({id:d.id,...d.data()}));[inv,terms]=await Promise.all([r('invoices'),r('terms')]);inv.forEach(x=>{x.pay_date=x.pay_date||'1970-01-01';x.total=+x.total||0});inv.sort((a,b)=>b.pay_date.localeCompare(a.pay_date));window._diag='✅ '+(A.currentUser&&A.currentUser.email)+' — قُرئت '+inv.length+' فاتورة';terms.sort((a,b)=>(b.created||0)-(a.created||0))}
 function table(l){return l.length?`<div class="inv">${l.map(x=>`<div class="ic" onclick="show('${x.id}')"><div class="top"><b>${esc(x.fee_type||'فاتورة')}</b><span class="amt">${money(x.total)}</span></div><div class="inst">${esc(x.institution||'—')}</div><div class="meta"><span>📅 ${dt(x.pay_date)}</span><span>🧾 ${esc(x.number||'—')}</span><span>💳 ${esc(x.method||'—')}</span>${x.file_name?'<span>📎 مرفق</span>':''}</div>${x.course?`<div class="k">${esc(x.course)}</div>`:''}${x.notes?`<div class="k nt">${esc(x.notes)}</div>`:''}<div class="more">عرض التفاصيل ‹</div></div>`).join('')}</div>`:'<p class="k">لا توجد فواتير. اضغط «+ إضافة فاتورة» للبدء.</p>'}
 function bars(rows){const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="row"><span class="n">${esc(r[0])}</span><div class="b" style="width:${r[1]/mx*55}%"></div><span class="s">${money(r[1])}</span></div>`).join('')||'<p class="k">لا توجد بيانات</p>'}
 function by(l,f){const o={};l.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+x.total});return Object.entries(o)}
@@ -194,7 +194,7 @@ function route(){const h=location.hash.replace('#/','').split('/'),p=h[0]||'dash
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+(p=='dash'?'':p)))}
 addEventListener('hashchange',route);
 Object.assign(window,{$,flt,show,del,go,res,rep,csv,calc,saveInv,addTerm,delTerm,chPw,logout,doLogin,onPick,useCam,applyOcr});
-onAuthStateChanged(A,async u=>{if(u){$('#login').style.display='none';try{await load()}catch(x){err(x)}route()}else showLogin()});
+onAuthStateChanged(A,async u=>{if(u){$('#login').style.display='none';try{await load()}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}route();const d=document.createElement('div');d.id='diag';d.style.cssText='position:fixed;bottom:70px;left:8px;right:8px;background:#fff8e1;border:1px solid #e8a317;border-radius:8px;padding:6px 10px;font-size:12px;z-index:20;direction:rtl';d.innerHTML=esc(window._diag||'')+' <a href="#" onclick="this.parentNode.remove();return false">إغلاق</a>';document.body.appendChild(d)}else showLogin()});
 </script>
 </body>
 </html>
