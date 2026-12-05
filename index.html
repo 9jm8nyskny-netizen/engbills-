@@ -91,7 +91,7 @@ body{padding-top:52px}nav{top:52px;height:calc(100vh - 52px)}nav h1{display:none
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import {getFirestore,collection,getDocs,getDoc,addDoc,query,where,doc,deleteDoc,updateDoc,writeBatch} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {getFirestore,collection,getDocs,getDoc,addDoc,query,where,Bytes,doc,deleteDoc,updateDoc,writeBatch} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-storage.js";
 const app=initializeApp({apiKey:"AIzaSyBWjl-v8LGxVWlq80jDbhzCNlc8PQPbqXc",authDomain:"study-bills.firebaseapp.com",projectId:"study-bills",storageBucket:"study-bills.firebasestorage.app",messagingSenderId:"296571091502",appId:"1:296571091502:web:d3be3ca78eaeeaaf03fdbf"});
 const A=getAuth(app),DB=getFirestore(app),ST=getStorage(app);ST.maxUploadRetryTime=15000;ST.maxOperationRetryTime=15000;
@@ -146,7 +146,7 @@ terms(){const t=flt.term?terms.find(t=>t.id==flt.term):null,l=t?inv.filter(x=>x.
  ${t?`<h3>${esc(t.name)} — الإجمالي ${money(sum(l))} <button class="r" onclick="delTerm('${t.id}')">حذف الفصل</button></h3>${table(l)}`:''}`},
 reports(){setTimeout(rep);const ys=[...new Set(inv.map(yr))].sort().reverse();
  return `<h2>التقارير</h2><div class="f card"><select id="ry" onchange="rep()">${opts(ys,flt.ry,'كل السنوات')}</select><select id="rm" onchange="rep()"><option value="">كل الأشهر</option>${MO.map((n,i)=>`<option value="${i+1}" ${flt.rm==i+1?'selected':''}>${n}</option>`).join('')}</select><select id="rs" onchange="rep()">${opts(terms,flt.rs,'كل الفصول')}</select><select id="rt" onchange="rep()">${opts(FT,flt.rt,'كل الأنواع')}</select></div><div id="rr"></div>`},
-library(){const a=!!A.currentUser;return `<h2>📚 مكتبتي</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>ملفات PDF (اختر ملفًا أو عدة ملفات، كل ملف حتى 40MB، ويظهر الكتاب باسم ملفه)</label><input id="bf" type="file" accept=".pdf,application/pdf" multiple></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
+library(){const a=!!A.currentUser;return `<h2>📚 مكتبتي</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>ملفات PDF (اختر ملفًا أو عدة ملفات، كل ملف حتى 100MB، ويظهر الكتاب باسم ملفه)</label><input id="bf" type="file" accept=".pdf,application/pdf" multiple></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
 settings(){return `<h2>الإعدادات</h2><div class="card" style="max-width:420px"><h3 style="margin-top:0">تغيير كلمة المرور</h3><p><input id="po" type="password" placeholder="الحالية"></p><p><input id="pn" type="password" placeholder="الجديدة (6 أحرف على الأقل)"></p><button onclick="chPw()">تغيير</button> <button class="g" onclick="logout()">تسجيل الخروج</button></div>`}};
 function matches(){const s=(flt.q||'').trim().toLowerCase();return inv.filter(x=>(!flt.y||yr(x)==flt.y)&&(!flt.m||mo(x)==flt.m)&&(!flt.t||x.fee_type==flt.t)&&(!flt.s||x.term_id==flt.s)&&(!flt.p||x.method==flt.p)&&(!s||[x.number,x.institution,x.fee_type,tn(x.term_id),x.course,x.method,x.pay_date,dt(x.pay_date),x.total,x.notes].join(' ').toLowerCase().includes(s)))}
 function res(){const l=matches();$('#res').innerHTML=`<p class="k">${l.length} فاتورة — الإجمالي ${money(sum(l))}</p>`+table(l)}
@@ -179,7 +179,7 @@ function showOcr(r){const k=Object.keys(r).length;
 function applyOcr(){const g=k=>$('#o_'+k).value.trim(),st=(n,v)=>{if(v)document.querySelector(`[name=${n}]`).value=v};
  st('number',g('number'));st('pay_date',/^\d{4}-\d\d-\d\d$/.test(g('date'))?g('date'):'');st('institution',g('institution'));st('amount',g('amount'));if(FT.includes(g('fee_type')))st('fee_type',g('fee_type'));calc();$('#ocr').innerHTML=''}
 let books=[];
-const CH=700000,PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const CH=900000,PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
 function shelf(l,del){if(!l.length)return '<div class="card"><p class="k" style="margin:0">لا توجد كتب بعد.</p></div>';
  return `<div class="books">${l.map(b=>`<div class="book" onclick="openBook('${b.id}')">${del?`<button class="bx" title="حذف" onclick="event.stopPropagation();delBook('${b.id}')">✕</button>`:''}${b.cover?`<div class="cv"><img src="${b.cover}" alt=""></div>`:`<div class="cv ph" style="background:linear-gradient(135deg,hsl(${hue(b.name)} 55% 38%),hsl(${(hue(b.name)+40)%360} 55% 26%))">${esc(b.name)}</div>`}<div class="bt">${esc(b.name)}</div></div>`).join('')}</div>`}
@@ -194,11 +194,11 @@ async function addBook(){const fs=[...$('#bf').files];
  const bt=$('#bb'),bl=bt.textContent;bt.disabled=true;const ok=[],bad=[];
  for(let k=0;k<fs.length;k++){const f=fs[k],nm=f.name.replace(/\.pdf$/i,'');
   if(!/\.pdf$/i.test(f.name)){bad.push(f.name+' (ليس PDF)');continue}
-  if(f.size>40*1024*1024){bad.push(f.name+' (أكبر من 40MB)');continue}
+  if(f.size>100*1024*1024){bad.push(f.name+' (أكبر من 100MB)');continue}
   let bid=null;
-  try{bt.textContent=`كتاب ${k+1}/${fs.length}...`;const b64=(await rd(f)).split(',')[1],cover=await mkCover(f),parts=[];for(let i=0;i<b64.length;i+=CH)parts.push(b64.slice(i,i+CH));
-   bid=(await addDoc(collection(DB,'books'),{name:nm,cover,parts:parts.length,size:f.size,created:Date.now()+k})).id;
-   let dn=0;for(let i=0;i<parts.length;i+=4){await Promise.all(parts.slice(i,i+4).map((d,j)=>addDoc(collection(DB,'bookparts'),{book:bid,i:i+j,d}).then(()=>{dn++;bt.textContent=`كتاب ${k+1}/${fs.length} — ${Math.round(dn/parts.length*100)}%`})))}
+  try{bt.textContent=`كتاب ${k+1}/${fs.length}...`;const cover=await mkCover(f),np=Math.ceil(f.size/CH);
+   bid=(await addDoc(collection(DB,'books'),{name:nm,cover,parts:np,size:f.size,created:Date.now()+k})).id;
+   let dn=0;for(let i=0;i<np;i+=4){await Promise.all([0,1,2,3].filter(j=>i+j<np).map(async j=>{const u=new Uint8Array(await f.slice((i+j)*CH,(i+j+1)*CH).arrayBuffer());await addDoc(collection(DB,'bookparts'),{book:bid,i:i+j,b:Bytes.fromUint8Array(u)});dn++;bt.textContent=`كتاب ${k+1}/${fs.length} — ${Math.round(dn/np*100)}%`}))}
    ok.push(nm)}
   catch(x){if(bid){try{await rmBook(bid)}catch(e){}}bad.push(f.name+' ('+(x.code||x.message||'خطأ')+')')}}
  try{await loadBooks()}catch(e){}route();
@@ -209,8 +209,8 @@ async function openBook(id){const b=books.find(x=>x.id==id);if(!b)return;
  $('#ob').innerHTML='<p>⏳ جاري فتح الكتاب...</p>';$('#ov').style.display='flex';
  try{const s=await getDocs(query(collection(DB,'bookparts'),where('book','==',id))),ps=s.docs.map(d=>d.data()).sort((a,b)=>a.i-b.i);
   if(ps.length!=b.parts)throw{message:'ملف الكتاب غير مكتمل'};
-  const bin=atob(ps.map(p=>p.d).join('')),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
-  const u=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
+  const bp=ps.map(p=>{if(p.b)return p.b.toUint8Array();const t=atob(p.d),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u});
+  const u=URL.createObjectURL(new Blob(bp,{type:'application/pdf'}));
   $('#ob').innerHTML=`<h2>${esc(b.name)}</h2><iframe src="${u}"></iframe><p><a class="btn" href="${u}" target="_blank">فتح في تبويب جديد</a> <a class="btn g" href="${u}" download="${esc(b.name)}.pdf">تحميل</a> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`}
  catch(x){$('#ov').style.display='none';err(x)}}
 const rd=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
