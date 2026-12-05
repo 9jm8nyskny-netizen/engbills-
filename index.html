@@ -146,7 +146,7 @@ terms(){const t=flt.term?terms.find(t=>t.id==flt.term):null,l=t?inv.filter(x=>x.
  ${t?`<h3>${esc(t.name)} — الإجمالي ${money(sum(l))} <button class="r" onclick="delTerm('${t.id}')">حذف الفصل</button></h3>${table(l)}`:''}`},
 reports(){setTimeout(rep);const ys=[...new Set(inv.map(yr))].sort().reverse();
  return `<h2>التقارير</h2><div class="f card"><select id="ry" onchange="rep()">${opts(ys,flt.ry,'كل السنوات')}</select><select id="rm" onchange="rep()"><option value="">كل الأشهر</option>${MO.map((n,i)=>`<option value="${i+1}" ${flt.rm==i+1?'selected':''}>${n}</option>`).join('')}</select><select id="rs" onchange="rep()">${opts(terms,flt.rs,'كل الفصول')}</select><select id="rt" onchange="rep()">${opts(FT,flt.rt,'كل الأنواع')}</select></div><div id="rr"></div>`},
-library(){const a=!!A.currentUser;return `<h2>📚 مكتبتي</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>اسم الكتاب *</label><input id="bn" placeholder="مثال: الإدارة الهندسية"></div><div><label>ملف PDF (حتى 15MB) *</label><input id="bf" type="file" accept=".pdf,application/pdf" onchange="const n=$('#bn');if(!n.value&&this.files[0])n.value=this.files[0].name.replace(/\\.pdf$/i,'')"></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
+library(){const a=!!A.currentUser;return `<h2>📚 مكتبتي</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>اسم الكتاب (لملف واحد فقط، وإلا يُؤخذ من اسم الملف)</label><input id="bn" placeholder="مثال: الإدارة الهندسية"></div><div><label>ملفات PDF (يمكن اختيار عدة ملفات، كل ملف حتى 15MB)</label><input id="bf" type="file" accept=".pdf,application/pdf" multiple onchange="const n=$('#bn');if(this.files.length==1&&!n.value)n.value=this.files[0].name.replace(/\\.pdf$/i,'');if(this.files.length>1){n.value='';n.placeholder=this.files.length+' ملفات: الاسم من اسم كل ملف'}"></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
 settings(){return `<h2>الإعدادات</h2><div class="card" style="max-width:420px"><h3 style="margin-top:0">تغيير كلمة المرور</h3><p><input id="po" type="password" placeholder="الحالية"></p><p><input id="pn" type="password" placeholder="الجديدة (6 أحرف على الأقل)"></p><button onclick="chPw()">تغيير</button> <button class="g" onclick="logout()">تسجيل الخروج</button></div>`}};
 function matches(){const s=(flt.q||'').trim().toLowerCase();return inv.filter(x=>(!flt.y||yr(x)==flt.y)&&(!flt.m||mo(x)==flt.m)&&(!flt.t||x.fee_type==flt.t)&&(!flt.s||x.term_id==flt.s)&&(!flt.p||x.method==flt.p)&&(!s||[x.number,x.institution,x.fee_type,tn(x.term_id),x.course,x.method,x.pay_date,dt(x.pay_date),x.total,x.notes].join(' ').toLowerCase().includes(s)))}
 function res(){const l=matches();$('#res').innerHTML=`<p class="k">${l.length} فاتورة — الإجمالي ${money(sum(l))}</p>`+table(l)}
@@ -187,16 +187,21 @@ function loginShelf(){const e=$('#lbooks');if(e)e.innerHTML=books.length?shelf(b
 async function loadBooks(){books=(await getDocs(collection(DB,'books'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));if(document.body.classList.contains('out'))route()}
 let _pj;const loadPdfJs=()=>_pj||(_pj=new Promise((ok,no)=>{const e=document.createElement('script');e.src=PJ+'pdf.min.js';e.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';ok(pdfjsLib)};e.onerror=no;document.head.appendChild(e)}));
 async function mkCover(f){try{const L=await loadPdfJs(),pdf=await L.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,pg=await pdf.getPage(1),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:360/v0.width}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
-async function addBook(L){const P=L?'l':'',f=$('#'+P+'bf').files[0],n=$('#'+P+'bn').value.trim();
- if(!n)return alert('اكتب اسم الكتاب');if(!f)return alert('اختر ملف PDF');
- if(!/\.pdf$/i.test(f.name))return alert('الملف يجب أن يكون PDF');if(f.size>15*1024*1024)return alert('الحد الأقصى للملف 15MB');
- const bt=$('#'+P+'bb'),bl=bt.textContent;bt.disabled=true;bt.textContent='جاري الرفع...';let bid=null;
- try{if(L&&!A.currentUser){const em=$('#le').value.trim(),pw=$('#lp').value;if(!em||!pw){bt.disabled=false;bt.textContent=bl;return alert('اكتب البريد وكلمة المرور في مربع الدخول أعلاه ثم اضغط إضافة')}window._libBusy=true;await signInWithEmailAndPassword(A,em,pw)}
-  const b64=(await rd(f)).split(',')[1],cover=await mkCover(f),parts=[];for(let i=0;i<b64.length;i+=CH)parts.push(b64.slice(i,i+CH));
-  bid=(await addDoc(collection(DB,'books'),{name:n,cover,parts:parts.length,size:f.size,created:Date.now()})).id;
-  for(let i=0;i<parts.length;i++){bt.textContent=`جاري الرفع ${i+1}/${parts.length}`;await addDoc(collection(DB,'bookparts'),{book:bid,i,d:parts[i]})}
-  await loadBooks();if(L){await signOut(A);window._libBusy=false;$('#lbn').value='';$('#lbf').value='';$('#lp').value='';bt.disabled=false;bt.textContent=bl;showLogin();alert('تمت إضافة الكتاب')}else route()}
- catch(x){if(bid){try{await rmBook(bid)}catch(e){}}if(L&&window._libBusy){window._libBusy=false;try{await signOut(A)}catch(e){}}err(x);bt.disabled=false;bt.textContent=bl}}
+async function addBook(){const fs=[...$('#bf').files];let n=$('#bn').value.trim();
+ if(!fs.length)return alert('اختر ملف PDF واحدًا أو أكثر');
+ if(fs.length>1)n='';if(fs.length==1&&!n)return alert('اكتب اسم الكتاب');
+ const bt=$('#bb'),bl=bt.textContent;bt.disabled=true;const ok=[],bad=[];
+ for(let k=0;k<fs.length;k++){const f=fs[k],nm=n||f.name.replace(/\.pdf$/i,'');
+  if(!/\.pdf$/i.test(f.name)){bad.push(f.name+' (ليس PDF)');continue}
+  if(f.size>15*1024*1024){bad.push(f.name+' (أكبر من 15MB)');continue}
+  let bid=null;
+  try{bt.textContent=`كتاب ${k+1}/${fs.length}...`;const b64=(await rd(f)).split(',')[1],cover=await mkCover(f),parts=[];for(let i=0;i<b64.length;i+=CH)parts.push(b64.slice(i,i+CH));
+   bid=(await addDoc(collection(DB,'books'),{name:nm,cover,parts:parts.length,size:f.size,created:Date.now()+k})).id;
+   for(let i=0;i<parts.length;i++){bt.textContent=`كتاب ${k+1}/${fs.length} — جزء ${i+1}/${parts.length}`;await addDoc(collection(DB,'bookparts'),{book:bid,i,d:parts[i]})}
+   ok.push(nm)}
+  catch(x){if(bid){try{await rmBook(bid)}catch(e){}}bad.push(f.name+' ('+(x.code||x.message||'خطأ')+')')}}
+ try{await loadBooks()}catch(e){}route();
+ alert('تم رفع '+ok.length+' من '+fs.length+(bad.length?'\nلم يُرفع:\n'+bad.join('\n'):''))}
 async function rmBook(id){const s=await getDocs(query(collection(DB,'bookparts'),where('book','==',id))),b=writeBatch(DB);s.docs.forEach(d=>b.delete(d.ref));b.delete(doc(DB,'books',id));await b.commit()}
 async function delBook(id){const b=books.find(x=>x.id==id);if(!confirm('حذف كتاب «'+b.name+'» نهائيًا؟'))return;try{await rmBook(id);await loadBooks();route()}catch(x){err(x)}}
 async function openBook(id){const b=books.find(x=>x.id==id);if(!b)return;
