@@ -186,7 +186,9 @@ function shelf(l,del){if(!l.length)return '<div class="card"><p class="k" style=
 function loginShelf(){const e=$('#lbooks');if(e)e.innerHTML=books.length?shelf(books,false):'<p class="k" style="color:#9db3bd">لا توجد كتب بعد.</p>'}
 async function loadBooks(){books=(await getDocs(collection(DB,'books'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));if(document.body.classList.contains('out'))route()}
 let _pj;const loadPdfJs=()=>_pj||(_pj=new Promise((ok,no)=>{const e=document.createElement('script');e.src=PJ+'pdf.min.js';e.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';ok(pdfjsLib)};e.onerror=no;document.head.appendChild(e)}));
-async function mkCover(f){try{const L=await loadPdfJs(),pdf=await L.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,pg=await pdf.getPage(1),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:360/v0.width}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
+async function mkCover(f){try{return await tmo(mkCover0(f),10000)}catch(e){return ''}}
+async function mkCover0(f){try{const L=await loadPdfJs(),pdf=await L.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,pg=await pdf.getPage(1),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:360/v0.width}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
 async function addBook(){const fs=[...$('#bf').files];
  if(!fs.length)return alert('اختر ملف PDF واحدًا أو أكثر');
  const bt=$('#bb'),bl=bt.textContent;bt.disabled=true;const ok=[],bad=[];
@@ -196,7 +198,7 @@ async function addBook(){const fs=[...$('#bf').files];
   let bid=null;
   try{bt.textContent=`كتاب ${k+1}/${fs.length}...`;const b64=(await rd(f)).split(',')[1],cover=await mkCover(f),parts=[];for(let i=0;i<b64.length;i+=CH)parts.push(b64.slice(i,i+CH));
    bid=(await addDoc(collection(DB,'books'),{name:nm,cover,parts:parts.length,size:f.size,created:Date.now()+k})).id;
-   for(let i=0;i<parts.length;i++){bt.textContent=`كتاب ${k+1}/${fs.length} — جزء ${i+1}/${parts.length}`;await addDoc(collection(DB,'bookparts'),{book:bid,i,d:parts[i]})}
+   let dn=0;for(let i=0;i<parts.length;i+=4){await Promise.all(parts.slice(i,i+4).map((d,j)=>addDoc(collection(DB,'bookparts'),{book:bid,i:i+j,d}).then(()=>{dn++;bt.textContent=`كتاب ${k+1}/${fs.length} — ${Math.round(dn/parts.length*100)}%`})))}
    ok.push(nm)}
   catch(x){if(bid){try{await rmBook(bid)}catch(e){}}bad.push(f.name+' ('+(x.code||x.message||'خطأ')+')')}}
  try{await loadBooks()}catch(e){}route();
