@@ -182,9 +182,9 @@ let books=[];
 const CH=900000,PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
 function shelf(l,del){if(!l.length)return '<div class="card"><p class="k" style="margin:0">لا توجد كتب بعد.</p></div>';
- return `<div class="books">${l.map(b=>`<div class="book" onclick="openBook('${b.id}')">${del?`<button class="bx" title="حذف" onclick="event.stopPropagation();delBook('${b.id}')">✕</button>`:''}${b.cover?`<div class="cv"><img src="${b.cover}" alt=""></div>`:`<div class="cv ph" style="background:linear-gradient(135deg,hsl(${hue(b.name)} 55% 38%),hsl(${(hue(b.name)+40)%360} 55% 26%))">${esc(b.name)}</div>`}<div class="bt">${esc(b.name)}</div></div>`).join('')}</div>`}
+ return `<div class="books">${l.map(b=>`<div class="book" onclick="openBook('${b.id}')">${del&&!b.st?`<button class="bx" title="حذف" onclick="event.stopPropagation();delBook('${b.id}')">✕</button>`:''}${b.cover?`<div class="cv"><img src="${b.cover}" alt=""></div>`:`<div class="cv ph" style="background:linear-gradient(135deg,hsl(${hue(b.name)} 55% 38%),hsl(${(hue(b.name)+40)%360} 55% 26%))">${esc(b.name)}</div>`}<div class="bt">${esc(b.name)}</div></div>`).join('')}</div>`}
 function loginShelf(){const e=$('#lbooks');if(e)e.innerHTML=books.length?shelf(books,false):'<p class="k" style="color:#9db3bd">لا توجد كتب بعد.</p>'}
-async function loadBooks(){books=(await getDocs(collection(DB,'books'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));if(document.body.classList.contains('out'))route()}
+async function loadBooks(){let fb=[],st=[];try{fb=(await getDocs(collection(DB,'books'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){}try{st=(await fetch('books.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json())).map((b,i)=>({id:'s'+i,name:b.name,cover:b.cover||'',url:b.file,st:1}))}catch(e){}books=[...st,...fb];if(document.body.classList.contains('out'))route()}
 let _pj;const loadPdfJs=()=>_pj||(_pj=new Promise((ok,no)=>{const e=document.createElement('script');e.src=PJ+'pdf.min.js';e.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';ok(pdfjsLib)};e.onerror=no;document.head.appendChild(e)}));
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms))]);
 async function mkCover(f){try{return await tmo(mkCover0(f),10000)}catch(e){return ''}}
@@ -206,6 +206,7 @@ async function addBook(){const fs=[...$('#bf').files];
 async function rmBook(id){const s=await getDocs(query(collection(DB,'bookparts'),where('book','==',id))),b=writeBatch(DB);s.docs.forEach(d=>b.delete(d.ref));b.delete(doc(DB,'books',id));await b.commit()}
 async function delBook(id){const b=books.find(x=>x.id==id);if(!confirm('حذف كتاب «'+b.name+'» نهائيًا؟'))return;try{await rmBook(id);await loadBooks();route()}catch(x){err(x)}}
 async function openBook(id){const b=books.find(x=>x.id==id);if(!b)return;
+ if(b.st){const u=encodeURI(b.url);$('#ob').innerHTML=`<h2>${esc(b.name)}</h2><iframe src="${u}"></iframe><p><a class="btn" href="${u}" target="_blank">فتح في تبويب جديد</a> <a class="btn g" href="${u}" download>تحميل</a> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`;$('#ov').style.display='flex';return}
  $('#ob').innerHTML='<p>⏳ جاري فتح الكتاب...</p>';$('#ov').style.display='flex';
  try{const s=await getDocs(query(collection(DB,'bookparts'),where('book','==',id))),ps=s.docs.map(d=>d.data()).sort((a,b)=>a.i-b.i);
   if(ps.length!=b.parts)throw{message:'ملف الكتاب غير مكتمل'};
