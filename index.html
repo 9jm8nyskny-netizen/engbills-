@@ -77,7 +77,7 @@ td:last-child button{width:100%}
 <body>
 <div id="login"><div class="box" style="max-width:340px"><h2 id="lt">تسجيل الدخول</h2>
 <input id="le" type="email" placeholder="البريد الإلكتروني" style="margin-bottom:8px"><input id="lp" type="password" placeholder="كلمة المرور" onkeydown="if(event.key=='Enter')doLogin()">
-<p><button onclick="doLogin()" style="width:100%">دخول</button></p><p><button class="g" onclick="doLogin(1)" style="width:100%">إنشاء حساب (أول مرة فقط)</button></p></div><div id="lshelf" class="lib" style="width:100%;max-width:760px;color:#cfe0e6"></div></div>
+<p><button onclick="doLogin()" style="width:100%">دخول</button></p><p><button class="g" onclick="doLogin(1)" style="width:100%">إنشاء حساب (أول مرة فقط)</button></p></div><div id="lshelf" class="lib" style="width:100%;max-width:760px;color:#cfe0e6"><h3>📚 مكتبتي</h3><div class="box" style="max-width:none;margin-bottom:18px"><div class="f"><div><label>اسم الكتاب</label><input id="lbn" placeholder="مثال: الإدارة الهندسية"></div><div><label>ملف PDF (حتى 15MB)</label><input id="lbf" type="file" accept=".pdf,application/pdf" onchange="const n=$('#lbn');if(!n.value&&this.files[0])n.value=this.files[0].name.replace(/\\.pdf$/i,'')"></div></div><p style="margin:12px 0 0"><button id="lbb" onclick="addBook(1)">➕ إضافة كتاب</button> <span class="k">للإضافة اكتب البريد وكلمة المرور في المربع أعلاه ثم اضغط إضافة.</span></p></div><div id="lbooks"></div></div></div>
 <nav><h1>🎓 فواتير الدراسة</h1>
 <a href="#/"><i>🏠</i>الرئيسية</a><a href="#/archive"><i>📁</i>أرشيف الفواتير</a><a href="#/add"><i>➕</i>إضافة فاتورة</a>
 <a href="#/library"><i>📚</i>مكتبتي</a><a href="#/settings"><i>⚙️</i>الإعدادات</a></nav>
@@ -177,19 +177,20 @@ const CH=700000,PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
 function shelf(l,del){if(!l.length)return '<div class="card"><p class="k" style="margin:0">لا توجد كتب بعد. أضف أول كتاب من النموذج أعلاه.</p></div>';
  return `<div class="books">${l.map(b=>`<div class="book" onclick="openBook('${b.id}')">${del?`<button class="bx" title="حذف" onclick="event.stopPropagation();delBook('${b.id}')">✕</button>`:''}${b.cover?`<div class="cv"><img src="${b.cover}" alt=""></div>`:`<div class="cv ph" style="background:linear-gradient(135deg,hsl(${hue(b.name)} 55% 38%),hsl(${(hue(b.name)+40)%360} 55% 26%))">${esc(b.name)}</div>`}<div class="bt">${esc(b.name)}</div></div>`).join('')}</div>`}
-function loginShelf(){const e=$('#lshelf');if(e)e.innerHTML=books.length?'<h3>📚 مكتبتي</h3>'+shelf(books,false):''}
+function loginShelf(){const e=$('#lbooks');if(e)e.innerHTML=books.length?shelf(books,false):'<p class="k" style="color:#9db3bd">لا توجد كتب بعد.</p>'}
 async function loadBooks(){books=(await getDocs(collection(DB,'books'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));loginShelf()}
 let _pj;const loadPdfJs=()=>_pj||(_pj=new Promise((ok,no)=>{const e=document.createElement('script');e.src=PJ+'pdf.min.js';e.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';ok(pdfjsLib)};e.onerror=no;document.head.appendChild(e)}));
 async function mkCover(f){try{const L=await loadPdfJs(),pdf=await L.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,pg=await pdf.getPage(1),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:360/v0.width}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
-async function addBook(){const f=$('#bf').files[0],n=$('#bn').value.trim();
+async function addBook(L){const P=L?'l':'',f=$('#'+P+'bf').files[0],n=$('#'+P+'bn').value.trim();
  if(!n)return alert('اكتب اسم الكتاب');if(!f)return alert('اختر ملف PDF');
  if(!/\.pdf$/i.test(f.name))return alert('الملف يجب أن يكون PDF');if(f.size>15*1024*1024)return alert('الحد الأقصى للملف 15MB');
- const bt=$('#bb');bt.disabled=true;bt.textContent='جاري الرفع...';let bid=null;
- try{const b64=(await rd(f)).split(',')[1],cover=await mkCover(f),parts=[];for(let i=0;i<b64.length;i+=CH)parts.push(b64.slice(i,i+CH));
+ const bt=$('#'+P+'bb'),bl=bt.textContent;bt.disabled=true;bt.textContent='جاري الرفع...';let bid=null;
+ try{if(L&&!A.currentUser){const em=$('#le').value.trim(),pw=$('#lp').value;if(!em||!pw){bt.disabled=false;bt.textContent=bl;return alert('اكتب البريد وكلمة المرور في مربع الدخول أعلاه ثم اضغط إضافة')}window._libBusy=true;await signInWithEmailAndPassword(A,em,pw)}
+  const b64=(await rd(f)).split(',')[1],cover=await mkCover(f),parts=[];for(let i=0;i<b64.length;i+=CH)parts.push(b64.slice(i,i+CH));
   bid=(await addDoc(collection(DB,'books'),{name:n,cover,parts:parts.length,size:f.size,created:Date.now()})).id;
   for(let i=0;i<parts.length;i++){bt.textContent=`جاري الرفع ${i+1}/${parts.length}`;await addDoc(collection(DB,'bookparts'),{book:bid,i,d:parts[i]})}
-  await loadBooks();route()}
- catch(x){if(bid){try{await rmBook(bid)}catch(e){}}err(x);bt.disabled=false;bt.textContent='رفع الكتاب'}}
+  await loadBooks();if(L){await signOut(A);window._libBusy=false;$('#lbn').value='';$('#lbf').value='';$('#lp').value='';bt.disabled=false;bt.textContent=bl;showLogin();alert('تمت إضافة الكتاب')}else route()}
+ catch(x){if(bid){try{await rmBook(bid)}catch(e){}}if(L&&window._libBusy){window._libBusy=false;try{await signOut(A)}catch(e){}}err(x);bt.disabled=false;bt.textContent=bl}}
 async function rmBook(id){const s=await getDocs(query(collection(DB,'bookparts'),where('book','==',id))),b=writeBatch(DB);s.docs.forEach(d=>b.delete(d.ref));b.delete(doc(DB,'books',id));await b.commit()}
 async function delBook(id){const b=books.find(x=>x.id==id);if(!confirm('حذف كتاب «'+b.name+'» نهائيًا؟'))return;try{await rmBook(id);await loadBooks();route()}catch(x){err(x)}}
 async function openBook(id){const b=books.find(x=>x.id==id);if(!b)return;
@@ -231,7 +232,7 @@ function route(){const h=location.hash.replace('#/','').split('/'),p=h[0]||'dash
 addEventListener('hashchange',route);
 Object.assign(window,{$,flt,show,del,go,res,rep,csv,calc,saveInv,addTerm,delTerm,chPw,logout,doLogin,onPick,useCam,applyOcr,addBook,openBook,delBook});
 loadBooks().catch(()=>{});
-onAuthStateChanged(A,async u=>{if(u){$('#login').style.display='none';try{await load();await loadBooks().catch(()=>{})}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}route();const d=document.createElement('div');d.id='diag';d.style.cssText='position:fixed;bottom:70px;left:8px;right:8px;background:#fff8e1;border:1px solid #e8a317;border-radius:8px;padding:6px 10px;font-size:12px;z-index:20;direction:rtl';d.innerHTML=esc(window._diag||'')+' <a href="#" onclick="this.parentNode.remove();return false">إغلاق</a>';document.body.appendChild(d)}else showLogin()});
+onAuthStateChanged(A,async u=>{if(window._libBusy)return;if(u){$('#login').style.display='none';try{await load();await loadBooks().catch(()=>{})}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}route();const d=document.createElement('div');d.id='diag';d.style.cssText='position:fixed;bottom:70px;left:8px;right:8px;background:#fff8e1;border:1px solid #e8a317;border-radius:8px;padding:6px 10px;font-size:12px;z-index:20;direction:rtl';d.innerHTML=esc(window._diag||'')+' <a href="#" onclick="this.parentNode.remove();return false">إغلاق</a>';document.body.appendChild(d)}else showLogin()});
 </script>
 </body>
 </html>
