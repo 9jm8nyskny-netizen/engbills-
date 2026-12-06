@@ -53,7 +53,7 @@ input,select,textarea{font-size:16px}
 tr{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:6px 12px}
 td{display:flex;justify-content:space-between;gap:10px;border:0;padding:4px 0}td[data-label]::before{content:attr(data-label);color:var(--mut)}
 td:last-child button{width:100%}
-#ov{padding:0}.box{border-radius:0;min-height:100%;padding:16px}iframe,.box img{height:60vh}.pg{height:calc(100vh - 170px);width:100%}
+#ov{padding:0}.box{border-radius:0;min-height:100%;padding:16px}iframe,.box img{height:60vh}.pg{height:calc(100vh - 235px);width:100%}
 .box p button,.box p .btn{margin-bottom:6px}
 }
 @media print{nav,.noprint{display:none}}
@@ -64,10 +64,12 @@ td:last-child button{width:100%}
 .amt{font-weight:700;font-size:18px;color:var(--acc);white-space:nowrap}.inst{margin:2px 0 8px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}.nt{margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .more{margin-top:8px;font-size:13px;color:var(--acc)}
-.pg{height:calc(100vh - 150px);min-height:420px;width:100%;display:block}
-.pv{height:calc(100vh - 160px);height:calc(100dvh - 160px);overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:#8a94a3;border-radius:8px;padding:4px}
+.pg{height:calc(100vh - 215px);min-height:420px;width:100%;display:block}
+.pv{height:calc(100vh - 235px);height:calc(100dvh - 235px);overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:#8a94a3;border-radius:8px;padding:4px}
 .pp{background:#fff;margin:0 auto 8px;box-shadow:0 1px 4px rgba(0,0,0,.3)}.pp canvas{display:block}.pvl{color:#fff;text-align:center;padding:40px 10px}
 .pvc{direction:ltr;position:sticky;top:0;text-align:center;font-size:13px;color:var(--mut);margin:0 0 6px}
+.back{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:20;min-height:40px;padding:0 16px;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#ob{padding-top:62px}
 @media(min-width:900px){.box{max-width:980px}.dg{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start}}
 .sr{display:flex;gap:8px}.sr input{flex:1}.sr button{white-space:nowrap;padding:8px 12px}
 #login{background:rgba(10,30,40,.72);align-items:center}
@@ -165,7 +167,7 @@ dl dt{font-weight:500}
 <a class="au" href="#/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></i>الرئيسية</a><a class="au" href="#/archive"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i>أرشيف الفواتير</a><a class="au" href="#/add"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>إضافة فاتورة</a>
 <a href="#/library"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg></i>المكتبة</a><a href="#/videos"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i>الفيديوهات</a><a href="#/courses"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></i>دورات تدريبية</a><a class="au" href="#/settings"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></i>الإعدادات</a></nav>
 <main id="m"></main>
-<div id="ov" onclick="if(event.target==this)closeOv()"><div class="box" id="ob"></div></div>
+<div id="ov" onclick="if(event.target==this)closeOv()"><button class="back" onclick="closeOv()">رجوع &rarr;</button><div class="box" id="ob"></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -316,7 +318,7 @@ async function openBook(id){const b=books.find(x=>x.id==id);if(!b)return;$('#ob'
   const u=URL.createObjectURL(new Blob(bp,{type:'application/pdf'}));
   if(isMob()){$('#ob').innerHTML=`<h2>${esc(b.name)}</h2><div id="pv" class="pv"></div><p><a class="btn" href="${u}" target="_blank">فتح في تبويب جديد</a> <a class="btn g" href="${u}" download="${esc(b.name)}.pdf">تحميل</a> <button class="g" onclick="closeOv()">إغلاق</button></p>`;let all;if(bp.length==1)all=bp[0];else{all=new Uint8Array(bp.reduce((a,x)=>a+x.length,0));let o=0;for(const x of bp){all.set(x,o);o+=x.length}}try{await pdfView(all,$('#pv'))}catch(e){$('#pv').innerHTML=`<iframe class="pg" src="${u}"></iframe>`}return}
   $('#ob').innerHTML=`<h2>${esc(b.name)}</h2><iframe class="pg" src="${u}#zoom=page-width&navpanes=0&toolbar=1"></iframe><p><a class="btn" href="${u}" target="_blank">فتح في تبويب جديد</a> <a class="btn g" href="${u}" download="${esc(b.name)}.pdf">تحميل</a> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`}
- catch(x){$('#ov').style.display='none';err(x)}}
+ catch(x){closeOv();err(x)}}
 let videos=[],courses=[],mediaErr='';const perm=()=>mediaErr?`<div class="card" style="border-color:var(--bad);margin-bottom:16px"><p style="margin:0;color:var(--bad)">تعذّر تحميل المحتوى (${mediaErr}). غالبًا لم تُنشر قواعد Firestore الخاصة بالفيديوهات والدورات.</p></div>`:'';
 const ytId=u=>{try{const x=new URL(u.trim()),h=x.hostname.replace(/^(www|m)\./,'');if(h=='youtu.be')return x.pathname.slice(1).split('/')[0];if(h.endsWith('youtube.com')){if(x.searchParams.get('v'))return x.searchParams.get('v');const m=x.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{6,})/);if(m)return m[2]}}catch(e){}return ''};
 const gdId=u=>{try{const x=new URL(u.trim());if(!x.hostname.endsWith('drive.google.com'))return '';const m=x.pathname.match(/\/d\/([\w-]+)/);return m?m[1]:(x.searchParams.get('id')||'')}catch(e){return ''}};
@@ -329,7 +331,9 @@ function parseLines(t){return t.split('\n').map(l=>l.trim()).filter(Boolean).map
 async function ytTitle(id){try{const r=await tmo(fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)+'&format=json'),5000);return (await r.json()).title||''}catch(e){return ''}}
 async function loadMedia(){const g=async c=>(await getDocs(collection(DB,c))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));mediaErr='';const [v,c]=await Promise.all([g('videos').catch(e=>{mediaErr=e.code||e.message;return null}),g('courses').catch(e=>{mediaErr=e.code||e.message;return null})]);if(v){videos=v;cset('videos',v)}if(c){courses=c;cset('courses',c)}if(document.body.classList.contains('out'))route()}
 function vgrid(l,del){if(!l.length)return '<div class="card"><p class="k" style="margin:0">لا توجد فيديوهات بعد.</p></div>';return `<div class="vgrid">${l.map(v=>`<div class="vc" onclick="playVideo('${v.id}')">${del?`<button class="bx" title="حذف" onclick="event.stopPropagation();delVideo('${v.id}')">&times;</button>`:''}<div class="vt"><img src="${mThumb(vmo(v))}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span></div><div class="bt">${esc(v.title)}</div></div>`).join('')}</div>`}
-function closeOv(){document.querySelectorAll('.pvc').forEach(e=>e.remove());$('#ov').style.display='none';$('#ob').innerHTML='';$('#ob').style.maxWidth=''}
+function closeOv(){document.querySelectorAll('.pvc').forEach(e=>e.remove());$('#ov').style.display='none';$('#ob').innerHTML='';$('#ob').style.maxWidth='';if(history.state&&history.state.ov)history.back()}
+new MutationObserver(()=>{if($('#ov').style.display=='flex'&&!(history.state&&history.state.ov))history.pushState({ov:1},'')}).observe($('#ov'),{attributes:true,attributeFilter:['style']});
+addEventListener('popstate',()=>{if($('#ov').style.display=='flex'){document.querySelectorAll('.pvc').forEach(e=>e.remove());$('#ov').style.display='none';$('#ob').innerHTML='';$('#ob').style.maxWidth=''}});
 const frame=m=>`<iframe class="vf" src="${mEmbed(m)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 const srcName=m=>m.kind=='yt'?'YouTube':'Drive';
 function playVideo(id){const v=videos.find(x=>x.id==id);if(!v)return;const m=vmo(v);$('#ob').style.maxWidth='900px';$('#ob').innerHTML=`<h2>${esc(v.title)}</h2>${frame(m)}<p><a class="btn g" href="${mLink(m)}" target="_blank" rel="noopener">فتح في ${srcName(m)}</a> <button class="g" onclick="closeOv()">إغلاق</button></p>`;$('#ov').style.display='flex'}
@@ -372,7 +376,7 @@ async function logout(){await signOut(A)}
 async function show(id){const x=inv.find(i=>i.id==id);if(!x)return;const u=x.file_id?bu((await getDoc(doc(DB,'files',x.file_id))).data().data):(x.file_url||''),pdf=(x.file_path||x.file_name||'').toLowerCase().endsWith('pdf');
  $('#ob').innerHTML=`<h2>تفاصيل الفاتورة</h2><div class="dg"><dl>${[['رقم الفاتورة',x.number],['الجهة التعليمية',x.institution],['نوع الرسوم',x.fee_type],['المادة',x.course],['تاريخ الدفع',dt(x.pay_date)],['المبلغ النهائي',money(x.total)],['طريقة الدفع',x.method],['الملاحظات',x.notes]].map(a=>`<dt>${a[0]}</dt><dd>${esc(a[1]||'—')}</dd>`).join('')}</dl><div>
  ${x.file_name?(pdf?`<iframe src="${u}"></iframe>`:`<img src="${u}">`):'<p class="k">لا يوجد ملف مرفق (يمكنك رفعه من «تعديل»).</p>'}</div></div>
- <p class="noprint"><button onclick="location.hash='#/add/${id}';$('#ov').style.display='none'">تعديل</button> ${x.file_name?`<button class="g" onclick="window.open('${u}','_blank')">تحميل</button> <button class="g" onclick="window.open('${u}').print()">طباعة</button>`:''} <button class="r" onclick="del('${id}')">حذف</button> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`;$('#ov').style.display='flex'}
+ <p class="noprint"><button onclick="location.hash='#/add/${id}';closeOv()">تعديل</button> ${x.file_name?`<button class="g" onclick="window.open('${u}','_blank')">تحميل</button> <button class="g" onclick="window.open('${u}').print()">طباعة</button>`:''} <button class="r" onclick="del('${id}')">حذف</button> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`;$('#ov').style.display='flex'}
 async function del(id){if(!confirm('حذف الفاتورة والملف نهائيًا؟'))return;const x=inv.find(i=>i.id==id);try{if(x.file_path)await deleteObject(ref(ST,x.file_path)).catch(()=>{});if(x.file_id)await deleteDoc(doc(DB,'files',x.file_id));await deleteDoc(doc(DB,'invoices',id));$('#ov').style.display='none';await load();route()}catch(e){err(e)}}
 function go(){route()}
 function route(){const h=location.hash.replace('#/','').split('/');let p=h[0]||'dash';if(!A.currentUser&&!['library','videos','courses','course'].includes(p))p='library';$('#m').innerHTML=p=='add'?pages.form(h[1]):(pages[p]||pages.dash)(h[1]);
