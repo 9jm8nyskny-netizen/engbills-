@@ -155,7 +155,7 @@ dl dt{font-weight:500}
 <body>
 <div id="login" onclick="if(event.target==this)this.style.display='none'"><div class="box" style="max-width:340px"><p style="text-align:left;margin:0"><button class="g" style="padding:2px 10px;min-height:0" onclick="$('#login').style.display='none'">✕</button></p><img src="assets/lockup-brown.png" alt="نقطة توازن للاستشارات الهندسية" style="display:block;height:92px;width:auto;max-width:100%;border:0;border-radius:0;margin:0 auto 14px"><h2 id="lt">تسجيل الدخول</h2>
 <input id="le" type="email" placeholder="البريد الإلكتروني" style="margin-bottom:8px"><input id="lp" type="password" placeholder="كلمة المرور" onkeydown="if(event.key=='Enter')doLogin()">
-<p><button onclick="doLogin()" style="width:100%">دخول</button></p><p><button class="g" onclick="doLogin(1)" style="width:100%">إنشاء حساب (أول مرة فقط)</button></p></div></div>
+<p><button onclick="doLogin()" style="width:100%">دخول</button></p></div></div>
 <header id="top"><b><img class="lgi" src="assets/mark-white.png" alt="نقطة توازن للاستشارات الهندسية">مكتبة نقطة توازن</b><button id="lg" onclick="topBtn()">دخول</button></header>
 <nav><h1>مكتبة نقطة توازن</h1>
 <a class="au" href="#/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></i>الرئيسية</a><a class="au" href="#/archive"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i>أرشيف الفواتير</a><a class="au" href="#/add"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>إضافة فاتورة</a>
@@ -181,7 +181,8 @@ const tn=id=>(terms.find(t=>t.id==id)||{}).name||'—';
 const opts=(a,sel,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>{const v=x.id??x,t=x.name??x;return `<option value="${esc(v)}" ${v==sel?'selected':''}>${esc(t)}</option>`}).join('');
 function showLogin(){$('#login').style.display='flex';setTimeout(()=>$('#le').focus(),50)}
 function topBtn(){A.currentUser?logout():showLogin()}
-async function doLogin(n){try{await (n?createUserWithEmailAndPassword:signInWithEmailAndPassword)(A,$('#le').value.trim(),$('#lp').value)}catch(x){err(x)}}
+const OWNER='ramadanazzan857@gmail.com';
+async function doLogin(){try{await signInWithEmailAndPassword(A,$('#le').value.trim(),$('#lp').value)}catch(x){err(x)}}
 async function load(){const r=async c=>(await getDocs(collection(DB,c))).docs.map(d=>({id:d.id,...d.data()}));[inv,terms]=await Promise.all([r('invoices'),r('terms')]);inv.forEach(x=>{x.pay_date=x.pay_date||'1970-01-01';x.total=+x.total||0});inv.sort((a,b)=>b.pay_date.localeCompare(a.pay_date));window._diag='✅ '+(A.currentUser&&A.currentUser.email)+' — قُرئت '+inv.length+' فاتورة';terms.sort((a,b)=>(b.created||0)-(a.created||0))}
 function table(l){return l.length?`<div class="inv">${l.map(x=>`<div class="ic" onclick="show('${x.id}')"><div class="top"><b>${esc(x.fee_type||'فاتورة')}</b><span class="amt">${money(x.total)}</span></div><div class="inst">${esc(x.institution||'—')}</div><dl class="meta"><div><dt>التاريخ</dt><dd>${dt(x.pay_date)}</dd></div><div><dt>رقم الفاتورة</dt><dd>${esc(x.number||'—')}</dd></div><div><dt>طريقة الدفع</dt><dd>${esc(x.method||'—')}</dd></div></dl>${x.course?`<div class="k">${esc(x.course)}</div>`:''}${x.notes?`<div class="k nt">${esc(x.notes)}</div>`:''}<div class="ft"><span class="st">مدفوعة</span>${x.file_name?'<span class="att">مرفق</span>':''}<span class="more">عرض التفاصيل</span></div></div>`).join('')}</div>`:'<p class="k">لا توجد فواتير. اضغط «إضافة فاتورة» للبدء.</p>'}
 function bars(rows){const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="row"><span class="n">${esc(r[0])}</span><div class="b" style="width:${r[1]/mx*55}%"></div><span class="s">${money(r[1])}</span></div>`).join('')||'<p class="k">لا توجد بيانات</p>'}
@@ -360,7 +361,8 @@ function route(){const h=location.hash.replace('#/','').split('/');let p=h[0]||'
 addEventListener('hashchange',route);
 Object.assign(window,{$,flt,show,del,go,res,rep,csv,calc,saveInv,addTerm,delTerm,chPw,logout,doLogin,onPick,useCam,applyOcr,addBook,openBook,delBook,topBtn,addDriveBooks,addVideos,playVideo,delVideo,closeOv,addCourse,delCourse,playLesson,addLessons,delLesson});
 loadBooks().catch(()=>{});loadMedia();
-onAuthStateChanged(A,async u=>{if(window._libBusy)return;if(u){document.body.classList.remove('out');$('#lg').textContent='خروج';$('#login').style.display='none';try{await loadMedia();await load();await loadBooks().catch(()=>{})}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}route();}else{document.body.classList.add('out');$('#lg').textContent='دخول';inv=[];route()}});
+onAuthStateChanged(A,async u=>{if(window._libBusy)return;if(u&&(u.email||'').toLowerCase()!=OWNER){$('#login').style.display='none';await signOut(A);alert('هذا الحساب غير مصرّح له بالدخول');return}
+ if(u){$('#login').style.display='none';$('#lg').textContent='جاري الدخول...';try{await loadMedia();await load();await loadBooks().catch(()=>{})}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}document.body.classList.remove('out');$('#lg').textContent='خروج';route();}else{document.body.classList.add('out');$('#lg').textContent='دخول';inv=[];route()}});
 </script>
 </body>
 </html>
