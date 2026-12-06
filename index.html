@@ -129,6 +129,27 @@ dl dt{font-weight:500}
  nav a.on{border-top-color:var(--hi);background:transparent}nav i{display:flex;justify-content:center}
  main{padding:16px}h2{font-size:21px}#top b{font-size:15px}.ft .more{font-size:12px}
 }
+
+/* ===== Videos & courses ===== */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 16px}
+.vc{position:relative;cursor:pointer}
+.vt{aspect-ratio:16/9;background:#1e3a5a;border-radius:6px;overflow:hidden;position:relative;box-shadow:0 2px 8px rgba(20,38,61,.2)}
+.vt img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(20,38,61,.78);transition:background .15s}
+.vc:hover .pl{background:var(--acc)}
+.pl::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-30%,-50%);border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.vc .bt{text-align:start}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cc{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--hi);border-radius:8px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(20,38,61,.05)}
+.cc:hover{box-shadow:0 4px 14px rgba(20,38,61,.12)}.cc b{font-size:16px;font-weight:600}.cn{margin-top:6px;font-size:12.5px;color:var(--acc);font-weight:600}
+.cw{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.cl{padding:6px}.ls{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:6px;cursor:pointer}
+.ls:hover,.ls.on{background:#eef2f7}.ln{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.ls.on .ln{background:var(--hi)}.lt{flex:1;font-size:14px}
+.bx2{min-height:0;padding:0 8px;background:transparent;color:var(--bad);font-size:20px;line-height:1}.bx2:hover{background:#fbeceb}
+.vf{width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#000;display:block}
+.lp{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+@media(max-width:900px){.cw{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -138,9 +159,9 @@ dl dt{font-weight:500}
 <header id="top"><b><img class="lgi" src="assets/mark-white.png" alt="نقطة توازن للاستشارات الهندسية">مكتبة نقطة توازن</b><button id="lg" onclick="topBtn()">دخول</button></header>
 <nav><h1>مكتبة نقطة توازن</h1>
 <a class="au" href="#/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></i>الرئيسية</a><a class="au" href="#/archive"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i>أرشيف الفواتير</a><a class="au" href="#/add"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>إضافة فاتورة</a>
-<a href="#/library"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg></i>مكتبتي</a><a class="au" href="#/settings"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></i>الإعدادات</a></nav>
+<a href="#/library"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg></i>المكتبة</a><a href="#/videos"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i>الفيديوهات</a><a href="#/courses"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></i>دورات تدريبية</a><a class="au" href="#/settings"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></i>الإعدادات</a></nav>
 <main id="m"></main>
-<div id="ov" onclick="if(event.target==this)this.style.display='none'"><div class="box" id="ob"></div></div>
+<div id="ov" onclick="if(event.target==this)closeOv()"><div class="box" id="ob"></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut,updatePassword,reauthenticateWithCredential,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -199,7 +220,11 @@ terms(){const t=flt.term?terms.find(t=>t.id==flt.term):null,l=t?inv.filter(x=>x.
  ${t?`<h3>${esc(t.name)} — الإجمالي ${money(sum(l))} <button class="r" onclick="delTerm('${t.id}')">حذف الفصل</button></h3>${table(l)}`:''}`},
 reports(){setTimeout(rep);const ys=[...new Set(inv.map(yr))].sort().reverse();
  return `<h2>التقارير</h2><div class="f card"><select id="ry" onchange="rep()">${opts(ys,flt.ry,'كل السنوات')}</select><select id="rm" onchange="rep()"><option value="">كل الأشهر</option>${MO.map((n,i)=>`<option value="${i+1}" ${flt.rm==i+1?'selected':''}>${n}</option>`).join('')}</select><select id="rs" onchange="rep()">${opts(terms,flt.rs,'كل الفصول')}</select><select id="rt" onchange="rep()">${opts(FT,flt.rt,'كل الأنواع')}</select></div><div id="rr"></div>`},
-library(){const a=!!A.currentUser;return `<h2>مكتبتي</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>ملفات PDF (اختر ملفًا أو عدة ملفات، كل ملف حتى 100MB، ويظهر الكتاب باسم ملفه)</label><input id="bf" type="file" accept=".pdf,application/pdf" multiple></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
+library(){const a=!!A.currentUser;return `<h2>المكتبة</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>ملفات PDF (اختر ملفًا أو عدة ملفات، كل ملف حتى 100MB، ويظهر الكتاب باسم ملفه)</label><input id="bf" type="file" accept=".pdf,application/pdf" multiple></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
+videos(){const a=!!A.currentUser;return `<h2>الفيديوهات</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة فيديو</h3><label>الصق رابطًا في كل سطر (YouTube أو Google Drive). للعنوان اكتبه قبل الرابط هكذا: العنوان | الرابط</label><textarea id="vl" rows="3" placeholder="https://youtu.be/..."></textarea><p style="margin-bottom:0"><button id="vb" onclick="addVideos()">إضافة</button></p></div>`:''}${vgrid(videos,a)}`},
+courses(){const a=!!A.currentUser;return `<h2>دورات تدريبية</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة دورة</h3><div class="f"><div><label>اسم الدورة *</label><input id="cn"></div><div><label>وصف مختصر (اختياري)</label><input id="cd"></div></div><p style="margin-bottom:0"><button onclick="addCourse()">إضافة الدورة</button></p></div>`:''}${courses.length?`<div class="cgrid">${courses.map(c=>`<a class="cc" href="#/course/${c.id}"><b>${esc(c.title)}</b>${c.desc?`<span class="k">${esc(c.desc)}</span>`:''}<span class="cn">${(c.lessons||[]).length} درس</span></a>`).join('')}</div>`:'<div class="card"><p class="k" style="margin:0">لا توجد دورات بعد.</p></div>'}`},
+course(id){const c=courses.find(x=>x.id==id);if(!c)return `<h2>الدورة غير موجودة</h2><a class="btn g" href="#/courses">رجوع للدورات</a>`;const a=!!A.currentUser,ls=c.lessons||[];
+ return `<div class="hd"><h2>${esc(c.title)}</h2><a class="btn g" href="#/courses">كل الدورات</a></div>${c.desc?`<p class="k" style="margin-top:-8px">${esc(c.desc)}</p>`:''}<div class="cw"><div id="cplayer" class="card"><p class="k" style="margin:0">اختر درسًا من القائمة لتشغيله.</p></div><div class="card cl">${ls.length?ls.map((l,i)=>`<div class="ls" data-i="${i}" onclick="playLesson('${c.id}',${i})"><span class="ln">${i+1}</span><span class="lt">${esc(l.title)}</span>${a?`<button class="bx2" title="حذف الدرس" onclick="event.stopPropagation();delLesson('${c.id}',${i})">&times;</button>`:''}</div>`).join(''):'<p class="k" style="margin:0">لا توجد دروس بعد.</p>'}</div></div>${a?`<div class="card" style="margin-top:16px"><h3 style="margin-top:0">إضافة دروس</h3><label>الصق رابطًا في كل سطر (YouTube أو Google Drive). للعنوان اكتبه قبل الرابط هكذا: العنوان | الرابط</label><textarea id="ll" rows="4"></textarea><p style="margin-bottom:0"><button id="lb" onclick="addLessons('${c.id}')">إضافة الدروس</button> <button class="r" onclick="delCourse('${c.id}')">حذف الدورة</button></p></div>`:''}`},
 settings(){return `<h2>الإعدادات</h2><div class="card" style="max-width:420px"><h3 style="margin-top:0">تغيير كلمة المرور</h3><p><input id="po" type="password" placeholder="الحالية"></p><p><input id="pn" type="password" placeholder="الجديدة (6 أحرف على الأقل)"></p><button onclick="chPw()">تغيير</button> <button class="g" onclick="logout()">تسجيل الخروج</button></div>`}};
 function matches(){const s=(flt.q||'').trim().toLowerCase();return inv.filter(x=>(!flt.y||yr(x)==flt.y)&&(!flt.m||mo(x)==flt.m)&&(!flt.t||x.fee_type==flt.t)&&(!flt.s||x.term_id==flt.s)&&(!flt.p||x.method==flt.p)&&(!s||[x.number,x.institution,x.fee_type,tn(x.term_id),x.course,x.method,x.pay_date,dt(x.pay_date),x.total,x.notes].join(' ').toLowerCase().includes(s)))}
 function res(){const l=matches();$('#res').innerHTML=`<p class="k">${l.length} فاتورة — الإجمالي ${money(sum(l))}</p>`+table(l)}
@@ -267,6 +292,38 @@ async function openBook(id){const b=books.find(x=>x.id==id);if(!b)return;
   const u=URL.createObjectURL(new Blob(bp,{type:'application/pdf'}));
   $('#ob').innerHTML=`<h2>${esc(b.name)}</h2><iframe src="${u}"></iframe><p><a class="btn" href="${u}" target="_blank">فتح في تبويب جديد</a> <a class="btn g" href="${u}" download="${esc(b.name)}.pdf">تحميل</a> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`}
  catch(x){$('#ov').style.display='none';err(x)}}
+let videos=[],courses=[];
+const ytId=u=>{try{const x=new URL(u.trim()),h=x.hostname.replace(/^(www|m)\./,'');if(h=='youtu.be')return x.pathname.slice(1).split('/')[0];if(h.endsWith('youtube.com')){if(x.searchParams.get('v'))return x.searchParams.get('v');const m=x.pathname.match(/\/(embed|shorts|live|v)\/([\w-]{6,})/);if(m)return m[2]}}catch(e){}return ''};
+const gdId=u=>{try{const x=new URL(u.trim());if(!x.hostname.endsWith('drive.google.com'))return '';const m=x.pathname.match(/\/d\/([\w-]+)/);return m?m[1]:(x.searchParams.get('id')||'')}catch(e){return ''}};
+const parseMedia=u=>{const y=ytId(u);if(y)return{kind:'yt',id:y};const g=gdId(u);return g?{kind:'dr',id:g}:null};
+const mThumb=m=>m.kind=='yt'?`https://i.ytimg.com/vi/${m.id}/hqdefault.jpg`:`https://drive.google.com/thumbnail?id=${m.id}&sz=w480`;
+const mEmbed=m=>m.kind=='yt'?`https://www.youtube-nocookie.com/embed/${m.id}?rel=0`:`https://drive.google.com/file/d/${m.id}/preview`;
+const mLink=m=>m.kind=='yt'?`https://www.youtube.com/watch?v=${m.id}`:`https://drive.google.com/file/d/${m.id}/view`;
+const vmo=v=>({kind:v.kind,id:v.vid});
+function parseLines(t){return t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{let ti='',u=l;const i=l.indexOf('|');if(i>0){ti=l.slice(0,i).trim();u=l.slice(i+1).trim()}else{const m=l.match(/^(.*?)\s*(https?:\/\/\S+)\s*$/);if(m&&m[1]){ti=m[1].trim();u=m[2]}}return{t:ti,u,m:parseMedia(u)}})}
+async function ytTitle(id){try{const r=await tmo(fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)+'&format=json'),5000);return (await r.json()).title||''}catch(e){return ''}}
+async function loadMedia(){const g=async c=>(await getDocs(collection(DB,c))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0));try{videos=await g('videos')}catch(e){}try{courses=await g('courses')}catch(e){}if(document.body.classList.contains('out'))route()}
+function vgrid(l,del){if(!l.length)return '<div class="card"><p class="k" style="margin:0">لا توجد فيديوهات بعد.</p></div>';return `<div class="vgrid">${l.map(v=>`<div class="vc" onclick="playVideo('${v.id}')">${del?`<button class="bx" title="حذف" onclick="event.stopPropagation();delVideo('${v.id}')">&times;</button>`:''}<div class="vt"><img src="${mThumb(vmo(v))}" alt="" loading="lazy" onerror="this.remove()"><span class="pl"></span></div><div class="bt">${esc(v.title)}</div></div>`).join('')}</div>`}
+function closeOv(){$('#ov').style.display='none';$('#ob').innerHTML='';$('#ob').style.maxWidth=''}
+const frame=m=>`<iframe class="vf" src="${mEmbed(m)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+const srcName=m=>m.kind=='yt'?'YouTube':'Drive';
+function playVideo(id){const v=videos.find(x=>x.id==id);if(!v)return;const m=vmo(v);$('#ob').style.maxWidth='900px';$('#ob').innerHTML=`<h2>${esc(v.title)}</h2>${frame(m)}<p><a class="btn g" href="${mLink(m)}" target="_blank" rel="noopener">فتح في ${srcName(m)}</a> <button class="g" onclick="closeOv()">إغلاق</button></p>`;$('#ov').style.display='flex'}
+async function addVideos(){const rows=parseLines($('#vl').value);if(!rows.length)return alert('الصق رابط فيديو واحدًا على الأقل');const bt=$('#vb');bt.disabled=true;const bad=[];let ok=0;
+ for(let i=0;i<rows.length;i++){const r=rows[i];if(!r.m){bad.push(r.u.slice(0,60)+' (رابط غير مدعوم)');continue}
+  try{bt.textContent=`جاري الإضافة ${i+1}/${rows.length}`;const t=r.t||(r.m.kind=='yt'?await ytTitle(r.m.id):'')||('فيديو '+(videos.length+ok+1));
+   await addDoc(collection(DB,'videos'),{title:t,kind:r.m.kind,vid:r.m.id,created:Date.now()+i});ok++}catch(x){bad.push(r.u.slice(0,60)+' ('+(x.code||x.message)+')')}}
+ await loadMedia();route();alert('تمت إضافة '+ok+' من '+rows.length+(bad.length?'\nلم يُضف:\n'+bad.join('\n'):''))}
+async function delVideo(id){const v=videos.find(x=>x.id==id);if(!confirm('حذف «'+v.title+'»؟'))return;try{await deleteDoc(doc(DB,'videos',id));await loadMedia();route()}catch(x){err(x)}}
+async function addCourse(){const t=$('#cn').value.trim();if(!t)return alert('اكتب اسم الدورة');try{await addDoc(collection(DB,'courses'),{title:t,desc:$('#cd').value.trim(),lessons:[],created:Date.now()});await loadMedia();route()}catch(x){err(x)}}
+async function delCourse(id){const c=courses.find(x=>x.id==id);if(!confirm('حذف دورة «'+c.title+'» بكل دروسها؟'))return;try{await deleteDoc(doc(DB,'courses',id));location.hash='#/courses';await loadMedia();route()}catch(x){err(x)}}
+function playLesson(cid,i){const c=courses.find(x=>x.id==cid),l=(c.lessons||[])[i];if(!l)return;const m={kind:l.kind,id:l.vid};
+ $('#cplayer').innerHTML=`${frame(m)}<div class="lp"><b>${esc(l.title)}</b><a class="btn g" href="${mLink(m)}" target="_blank" rel="noopener">فتح في ${srcName(m)}</a></div>`;
+ document.querySelectorAll('.ls').forEach(e=>e.classList.toggle('on',e.dataset.i==i))}
+async function addLessons(cid){const rows=parseLines($('#ll').value);if(!rows.length)return alert('الصق رابط درس واحدًا على الأقل');const c=courses.find(x=>x.id==cid),bt=$('#lb');bt.disabled=true;const bad=[],add=[];
+ for(let i=0;i<rows.length;i++){const r=rows[i];if(!r.m){bad.push(r.u.slice(0,60)+' (رابط غير مدعوم)');continue}bt.textContent=`جاري القراءة ${i+1}/${rows.length}`;
+  const t=r.t||(r.m.kind=='yt'?await ytTitle(r.m.id):'')||('الدرس '+((c.lessons||[]).length+add.length+1));add.push({title:t,kind:r.m.kind,vid:r.m.id})}
+ try{if(add.length)await updateDoc(doc(DB,'courses',cid),{lessons:[...(c.lessons||[]),...add]});await loadMedia();route();alert('تمت إضافة '+add.length+' من '+rows.length+(bad.length?'\nلم يُضف:\n'+bad.join('\n'):''))}catch(x){err(x);bt.disabled=false;bt.textContent='إضافة الدروس'}}
+async function delLesson(cid,i){const c=courses.find(x=>x.id==cid),l=c.lessons[i];if(!confirm('حذف الدرس «'+l.title+'»؟'))return;try{await updateDoc(doc(DB,'courses',cid),{lessons:c.lessons.filter((_,k)=>k!=i)});await loadMedia();route()}catch(x){err(x)}}
 const rd=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
 async function packFile(f,ext){
  if(ext=='pdf'){if(f.size>650000)throw{message:'ملف PDF كبير (الحد 650KB). ارفع صورة بدلًا منه أو صغّر الملف'};return rd(f)}
@@ -293,12 +350,12 @@ async function show(id){const x=inv.find(i=>i.id==id);if(!x)return;const u=x.fil
  <p class="noprint"><button onclick="location.hash='#/add/${id}';$('#ov').style.display='none'">تعديل</button> ${x.file_name?`<button class="g" onclick="window.open('${u}','_blank')">تحميل</button> <button class="g" onclick="window.open('${u}').print()">طباعة</button>`:''} <button class="r" onclick="del('${id}')">حذف</button> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`;$('#ov').style.display='flex'}
 async function del(id){if(!confirm('حذف الفاتورة والملف نهائيًا؟'))return;const x=inv.find(i=>i.id==id);try{if(x.file_path)await deleteObject(ref(ST,x.file_path)).catch(()=>{});if(x.file_id)await deleteDoc(doc(DB,'files',x.file_id));await deleteDoc(doc(DB,'invoices',id));$('#ov').style.display='none';await load();route()}catch(e){err(e)}}
 function go(){route()}
-function route(){const h=location.hash.replace('#/','').split('/');let p=h[0]||'dash';if(!A.currentUser)p='library';$('#m').innerHTML=p=='add'?pages.form(h[1]):(pages[p]||pages.dash)();
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+(p=='dash'?'':p)))}
+function route(){const h=location.hash.replace('#/','').split('/');let p=h[0]||'dash';if(!A.currentUser&&!['library','videos','courses','course'].includes(p))p='library';$('#m').innerHTML=p=='add'?pages.form(h[1]):(pages[p]||pages.dash)(h[1]);
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+(p=='dash'?'':p=='course'?'courses':p)))}
 addEventListener('hashchange',route);
-Object.assign(window,{$,flt,show,del,go,res,rep,csv,calc,saveInv,addTerm,delTerm,chPw,logout,doLogin,onPick,useCam,applyOcr,addBook,openBook,delBook,topBtn});
-loadBooks().catch(()=>{});
-onAuthStateChanged(A,async u=>{if(window._libBusy)return;if(u){document.body.classList.remove('out');$('#lg').textContent='خروج';$('#login').style.display='none';try{await load();await loadBooks().catch(()=>{})}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}route();}else{document.body.classList.add('out');$('#lg').textContent='دخول';inv=[];route()}});
+Object.assign(window,{$,flt,show,del,go,res,rep,csv,calc,saveInv,addTerm,delTerm,chPw,logout,doLogin,onPick,useCam,applyOcr,addBook,openBook,delBook,topBtn,addVideos,playVideo,delVideo,closeOv,addCourse,delCourse,playLesson,addLessons,delLesson});
+loadBooks().catch(()=>{});loadMedia();
+onAuthStateChanged(A,async u=>{if(window._libBusy)return;if(u){document.body.classList.remove('out');$('#lg').textContent='خروج';$('#login').style.display='none';try{await load();await loadBooks().catch(()=>{});await loadMedia()}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}route();}else{document.body.classList.add('out');$('#lg').textContent='دخول';inv=[];route()}});
 </script>
 </body>
 </html>
