@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f2d3a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="فواتير الدراسة">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="فواتير الدراسة">
 <title>أرشيف فواتير الدراسة</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -76,16 +76,67 @@ body{padding-top:52px}nav{top:52px;height:calc(100vh - 52px)}nav h1{display:none
 .bt{margin-top:8px;font-size:13px;text-align:center;line-height:1.4;word-break:break-word}
 .bx{position:absolute;top:4px;left:4px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:rgba(192,57,43,.92)}
 @media(max-width:760px){body{padding-top:calc(52px + env(safe-area-inset-top))}#top{height:calc(52px + env(safe-area-inset-top))}nav{top:auto;height:auto}#login .box{min-height:0;border-radius:12px;align-self:center}#login{align-items:center;padding:16px}}
+
+/* ===== Formal theme ===== */
+:root{--ink:#14263d;--bg:#f4f6f9;--card:#fff;--line:#e0e6ee;--mut:#5a6a7e;--acc:#1d4f7c;--hi:#b08d3c;--bad:#b3261e;--ok:#1e7b4f}
+body{-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
+h2{font-size:24px;font-weight:700;letter-spacing:0;margin:0 0 18px}
+h3{font-weight:600}
+.card{border-radius:8px;box-shadow:0 1px 2px rgba(20,38,61,.05)}
+.grid>.card{border-top:3px solid var(--acc);padding:14px 16px 12px}
+.k{color:var(--mut)}.v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+button,.btn{border-radius:6px;font-weight:500;padding:9px 16px;transition:background .15s,box-shadow .15s}
+button:hover,.btn:hover{background:#163f63}
+button.g,.btn.g{background:#fff;color:var(--ink);border:1px solid #cdd6e2}button.g:hover,.btn.g:hover{background:#eef2f7}
+button.r{background:var(--bad)}button.r:hover{background:#951f18}
+button.big,.btn.big{background:var(--acc);color:#fff;font-weight:600}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+input,select,textarea{border-radius:6px;border:1px solid #cdd6e2;padding:9px 11px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+label{font-weight:500;margin-bottom:4px}
+.chip{background:#fff;border:1px solid #cdd6e2;color:var(--ink);border-radius:6px;padding:5px 14px}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#top{height:56px;background:var(--ink);border-bottom:2px solid var(--hi);padding-inline:20px}
+#top b{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;letter-spacing:0}
+.logo{display:inline-block;width:6px;height:24px;background:var(--hi);border-radius:2px}
+#top button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);font-weight:500;padding:6px 20px}#top button:hover{background:rgba(255,255,255,.12)}
+body{padding-top:56px}nav{top:56px;height:calc(100vh - 56px);padding:20px 12px;width:224px}
+nav a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:6px;margin-bottom:4px;border-inline-start:3px solid transparent;font-weight:500}
+nav a.on{background:#1e3a5a;border-inline-start-color:var(--hi);color:#fff}nav a:hover{background:#1b3452;color:#fff}
+nav i{display:inline-flex;font-style:normal;margin:0}nav i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{padding:28px 32px}
+.ic{border:1px solid var(--line);border-inline-start:3px solid var(--acc);border-radius:8px;padding:16px 18px;box-shadow:0 1px 2px rgba(20,38,61,.05)}
+.ic:hover{box-shadow:0 4px 14px rgba(20,38,61,.12)}
+.top b{font-size:16px;font-weight:600}.amt{color:var(--ink);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.inst{color:var(--mut);margin:2px 0 12px}
+.meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px 12px;margin:0;font-size:13px;color:inherit}
+.meta div{display:flex;flex-direction:column}.meta dt{font-size:11.5px;color:var(--mut)}.meta dd{margin:0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.nt{margin-top:10px}
+.ft{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.st{background:#e5f3ec;color:var(--ok);font-size:12px;font-weight:600;padding:2px 10px;border-radius:4px}
+.att{font-size:12px;color:var(--mut)}.more{margin:0 auto 0 0;font-size:13px;font-weight:500;color:var(--acc)}
+.sr button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;vertical-align:-3px;margin-inline-end:4px}
+.box{border-radius:10px}
+#login .box h2{font-size:20px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+dl dt{font-weight:500}
+.bx{font-size:20px;line-height:1}
+@media(max-width:1024px){nav{width:196px}main{padding:22px}}
+@media(max-width:760px){
+ #top{height:calc(56px + env(safe-area-inset-top))}body{padding-top:calc(56px + env(safe-area-inset-top))}
+ nav{top:auto;height:auto;width:auto;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ nav a{flex-direction:column;gap:2px;border-inline-start:0;border-top:3px solid transparent;padding:6px;border-radius:0;font-size:11px}
+ nav a.on{border-top-color:var(--hi);background:transparent}nav i{display:flex;justify-content:center}
+ main{padding:16px}h2{font-size:21px}#top b{font-size:15px}.ft .more{font-size:12px}
+}
 </style>
 </head>
 <body>
 <div id="login" onclick="if(event.target==this)this.style.display='none'"><div class="box" style="max-width:340px"><p style="text-align:left;margin:0"><button class="g" style="padding:2px 10px;min-height:0" onclick="$('#login').style.display='none'">✕</button></p><h2 id="lt">تسجيل الدخول</h2>
 <input id="le" type="email" placeholder="البريد الإلكتروني" style="margin-bottom:8px"><input id="lp" type="password" placeholder="كلمة المرور" onkeydown="if(event.key=='Enter')doLogin()">
 <p><button onclick="doLogin()" style="width:100%">دخول</button></p><p><button class="g" onclick="doLogin(1)" style="width:100%">إنشاء حساب (أول مرة فقط)</button></p></div></div>
-<header id="top"><b>🎓 فواتير الدراسة</b><button id="lg" onclick="topBtn()">دخول</button></header>
-<nav><h1>🎓 فواتير الدراسة</h1>
-<a class="au" href="#/"><i>🏠</i>الرئيسية</a><a class="au" href="#/archive"><i>📁</i>أرشيف الفواتير</a><a class="au" href="#/add"><i>➕</i>إضافة فاتورة</a>
-<a href="#/library"><i>📚</i>مكتبتي</a><a class="au" href="#/settings"><i>⚙️</i>الإعدادات</a></nav>
+<header id="top"><b><span class="logo"></span>أرشيف فواتير الدراسة</b><button id="lg" onclick="topBtn()">دخول</button></header>
+<nav><h1>أرشيف فواتير الدراسة</h1>
+<a class="au" href="#/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></i>الرئيسية</a><a class="au" href="#/archive"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i>أرشيف الفواتير</a><a class="au" href="#/add"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>إضافة فاتورة</a>
+<a href="#/library"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg></i>مكتبتي</a><a class="au" href="#/settings"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></i>الإعدادات</a></nav>
 <main id="m"></main>
 <div id="ov" onclick="if(event.target==this)this.style.display='none'"><div class="box" id="ob"></div></div>
 <script type="module">
@@ -109,7 +160,7 @@ function showLogin(){$('#login').style.display='flex';setTimeout(()=>$('#le').fo
 function topBtn(){A.currentUser?logout():showLogin()}
 async function doLogin(n){try{await (n?createUserWithEmailAndPassword:signInWithEmailAndPassword)(A,$('#le').value.trim(),$('#lp').value)}catch(x){err(x)}}
 async function load(){const r=async c=>(await getDocs(collection(DB,c))).docs.map(d=>({id:d.id,...d.data()}));[inv,terms]=await Promise.all([r('invoices'),r('terms')]);inv.forEach(x=>{x.pay_date=x.pay_date||'1970-01-01';x.total=+x.total||0});inv.sort((a,b)=>b.pay_date.localeCompare(a.pay_date));window._diag='✅ '+(A.currentUser&&A.currentUser.email)+' — قُرئت '+inv.length+' فاتورة';terms.sort((a,b)=>(b.created||0)-(a.created||0))}
-function table(l){return l.length?`<div class="inv">${l.map(x=>`<div class="ic" onclick="show('${x.id}')"><div class="top"><b>${esc(x.fee_type||'فاتورة')}</b><span class="amt">${money(x.total)}</span></div><div class="inst">${esc(x.institution||'—')}</div><div class="meta"><span>📅 ${dt(x.pay_date)}</span><span>🧾 ${esc(x.number||'—')}</span><span>💳 ${esc(x.method||'—')}</span>${x.file_name?'<span>📎 مرفق</span>':''}</div>${x.course?`<div class="k">${esc(x.course)}</div>`:''}${x.notes?`<div class="k nt">${esc(x.notes)}</div>`:''}<div class="more">عرض التفاصيل ‹</div></div>`).join('')}</div>`:'<p class="k">لا توجد فواتير. اضغط «+ إضافة فاتورة» للبدء.</p>'}
+function table(l){return l.length?`<div class="inv">${l.map(x=>`<div class="ic" onclick="show('${x.id}')"><div class="top"><b>${esc(x.fee_type||'فاتورة')}</b><span class="amt">${money(x.total)}</span></div><div class="inst">${esc(x.institution||'—')}</div><dl class="meta"><div><dt>التاريخ</dt><dd>${dt(x.pay_date)}</dd></div><div><dt>رقم الفاتورة</dt><dd>${esc(x.number||'—')}</dd></div><div><dt>طريقة الدفع</dt><dd>${esc(x.method||'—')}</dd></div></dl>${x.course?`<div class="k">${esc(x.course)}</div>`:''}${x.notes?`<div class="k nt">${esc(x.notes)}</div>`:''}<div class="ft"><span class="st">مدفوعة</span>${x.file_name?'<span class="att">مرفق</span>':''}<span class="more">عرض التفاصيل</span></div></div>`).join('')}</div>`:'<p class="k">لا توجد فواتير. اضغط «إضافة فاتورة» للبدء.</p>'}
 function bars(rows){const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="row"><span class="n">${esc(r[0])}</span><div class="b" style="width:${r[1]/mx*55}%"></div><span class="s">${money(r[1])}</span></div>`).join('')||'<p class="k">لا توجد بيانات</p>'}
 function by(l,f){const o={};l.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+x.total});return Object.entries(o)}
 const pages={
@@ -117,7 +168,7 @@ dash(){const n=new Date(),y=n.getFullYear(),m=n.getMonth()+1,c=[['إجمالي �
  return `<div class="hd"><h2>فواتيري</h2><a class="btn big" href="#/add">+ إضافة فاتورة</a></div><div class="grid" style="margin-bottom:16px">${c.map(a=>`<div class="card"><div class="k">${a[0]}</div><div class="v">${a[1]}</div></div>`).join('')}</div>`+pages.archive().replace('<h2>أرشيف الفواتير</h2>','')},
 archive(){const ys=[...new Set(inv.map(yr))].sort().reverse();
  setTimeout(res);
- return `<h2>أرشيف الفواتير</h2><div class="sr"><input placeholder="🔍 ابحث: رقم الفاتورة، الجامعة، نوع الرسوم، الفصل، التاريخ، المبلغ، طريقة الدفع..." value="${esc(flt.q||'')}" oninput="flt.q=this.value;res()"><button type="button" class="g" onclick="const p=$('#fp');p.style.display=p.style.display=='none'?'grid':'none'">⚙ فلترة${flt.t||flt.p?' ●':''}</button></div>
+ return `<h2>أرشيف الفواتير</h2><div class="sr"><input placeholder="ابحث: رقم الفاتورة، الجامعة، نوع الرسوم، الفصل، التاريخ، المبلغ، طريقة الدفع..." value="${esc(flt.q||'')}" oninput="flt.q=this.value;res()"><button type="button" class="g" onclick="const p=$('#fp');p.style.display=p.style.display=='none'?'grid':'none'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg> فلترة${flt.t||flt.p?' ●':''}</button></div>
  <div class="bar"><span class="chip ${!flt.y?'on':''}" onclick="flt.y='';flt.m='';go()">كل السنوات</span>${ys.map(y=>`<span class="chip ${flt.y==y?'on':''}" onclick="flt.y='${y}';flt.m='';go()">${y}</span>`).join('')}</div>
  ${flt.y?`<div class="bar"><span class="chip ${!flt.m?'on':''}" onclick="flt.m='';go()">كل أشهر ${flt.y}</span>${MO.map((n,i)=>{const c=inv.filter(x=>yr(x)==flt.y&&mo(x)==i+1).length;return c?`<span class="chip ${flt.m==i+1?'on':''}" onclick="flt.m=${i+1};go()">${n} (${c})</span>`:''}).join('')}</div>`:''}
  <div class="f" id="fp" style="margin:8px 0 12px;display:${flt.t||flt.p?'grid':'none'}"><select onchange="flt.t=this.value;res()">${opts(FT,flt.t,'كل أنواع الرسوم')}</select><select onchange="flt.p=this.value;res()">${opts(PM,flt.p,'كل طرق الدفع')}</select></div><div id="res"></div>`},
@@ -129,7 +180,7 @@ form(id){const x=inv.find(i=>i.id==id)||{pay_date:new Date().toISOString().slice
  ${fl('المادة / المقرر (اختياري)',`<input name="course" value="${v('course')}">`)}
  ${fl('المبلغ قبل الخصم',`<input type="number" step="0.01" name="amount" value="${v('amount')}" oninput="calc()">`)}${fl('الخصم',`<input type="number" step="0.01" name="discount" value="${v('discount')}" oninput="calc()">`)}
  ${fl('الضريبة',`<input type="number" step="0.01" name="tax" value="${v('tax')}" oninput="calc()">`)}${fl('المبلغ النهائي المدفوع',`<input type="number" step="0.01" name="total" value="${v('total')}">`)}
- ${fl('طريقة الدفع',`<select name="method">${opts(PM,x.method)}</select>`)}${fl('ملف الفاتورة (PDF/JPG/PNG)'+(x.file_name?` — الحالي: ${esc(x.file_name)}، اختر ملفًا لاستبداله`:''),`<input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" onchange="onPick(this.files[0])"><button type="button" class="g" style="margin-top:6px;width:100%" onclick="$('#cam').click()">📷 التقاط صورة بالكاميرا</button><input type="file" id="cam" accept="image/*" capture="environment" hidden onchange="useCam(this.files[0])">`)}</div>
+ ${fl('طريقة الدفع',`<select name="method">${opts(PM,x.method)}</select>`)}${fl('ملف الفاتورة (PDF/JPG/PNG)'+(x.file_name?` — الحالي: ${esc(x.file_name)}، اختر ملفًا لاستبداله`:''),`<input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" onchange="onPick(this.files[0])"><button type="button" class="g" style="margin-top:6px;width:100%" onclick="$('#cam').click()">التقاط صورة بالكاميرا</button><input type="file" id="cam" accept="image/*" capture="environment" hidden onchange="useCam(this.files[0])">`)}</div>
  <div id="ocr"></div><p>${fl('ملاحظات',`<textarea name="notes" rows="2">${v('notes')}</textarea>`)}</p><button>حفظ الفاتورة</button> <a class="btn g" href="#/archive">إلغاء</a></form>`},
 expenses(){const ys=[...new Set(inv.map(yr))].sort().reverse(),mx=inv.slice().sort((a,b)=>b.total-a.total)[0],
  mm=by(inv,x=>yr(x)+' '+MO[mo(x)-1]).sort((a,b)=>b[1]-a[1])[0],su=f=>sum(inv.filter(f));
@@ -146,7 +197,7 @@ terms(){const t=flt.term?terms.find(t=>t.id==flt.term):null,l=t?inv.filter(x=>x.
  ${t?`<h3>${esc(t.name)} — الإجمالي ${money(sum(l))} <button class="r" onclick="delTerm('${t.id}')">حذف الفصل</button></h3>${table(l)}`:''}`},
 reports(){setTimeout(rep);const ys=[...new Set(inv.map(yr))].sort().reverse();
  return `<h2>التقارير</h2><div class="f card"><select id="ry" onchange="rep()">${opts(ys,flt.ry,'كل السنوات')}</select><select id="rm" onchange="rep()"><option value="">كل الأشهر</option>${MO.map((n,i)=>`<option value="${i+1}" ${flt.rm==i+1?'selected':''}>${n}</option>`).join('')}</select><select id="rs" onchange="rep()">${opts(terms,flt.rs,'كل الفصول')}</select><select id="rt" onchange="rep()">${opts(FT,flt.rt,'كل الأنواع')}</select></div><div id="rr"></div>`},
-library(){const a=!!A.currentUser;return `<h2>📚 مكتبتي</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>ملفات PDF (اختر ملفًا أو عدة ملفات، كل ملف حتى 100MB، ويظهر الكتاب باسم ملفه)</label><input id="bf" type="file" accept=".pdf,application/pdf" multiple></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
+library(){const a=!!A.currentUser;return `<h2>مكتبتي</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>ملفات PDF (اختر ملفًا أو عدة ملفات، كل ملف حتى 100MB، ويظهر الكتاب باسم ملفه)</label><input id="bf" type="file" accept=".pdf,application/pdf" multiple></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
 settings(){return `<h2>الإعدادات</h2><div class="card" style="max-width:420px"><h3 style="margin-top:0">تغيير كلمة المرور</h3><p><input id="po" type="password" placeholder="الحالية"></p><p><input id="pn" type="password" placeholder="الجديدة (6 أحرف على الأقل)"></p><button onclick="chPw()">تغيير</button> <button class="g" onclick="logout()">تسجيل الخروج</button></div>`}};
 function matches(){const s=(flt.q||'').trim().toLowerCase();return inv.filter(x=>(!flt.y||yr(x)==flt.y)&&(!flt.m||mo(x)==flt.m)&&(!flt.t||x.fee_type==flt.t)&&(!flt.s||x.term_id==flt.s)&&(!flt.p||x.method==flt.p)&&(!s||[x.number,x.institution,x.fee_type,tn(x.term_id),x.course,x.method,x.pay_date,dt(x.pay_date),x.total,x.notes].join(' ').toLowerCase().includes(s)))}
 function res(){const l=matches();$('#res').innerHTML=`<p class="k">${l.length} فاتورة — الإجمالي ${money(sum(l))}</p>`+table(l)}
@@ -162,7 +213,7 @@ let _t;const loadT=()=>_t||(_t=new Promise((ok,no)=>{const e=document.createElem
 async function toCanvas(f){const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c}
 function useCam(f){if(!f)return;const d=new DataTransfer();d.items.add(f);document.querySelector('[name=file]').files=d.files;onPick(f)}
 async function onPick(f){const o=$('#ocr');if(!f||!/^image\//.test(f.type)){o.innerHTML='';return}
- o.innerHTML='<div class="card" style="margin:12px 0">⏳ جاري قراءة الفاتورة... (أول مرة قد تستغرق دقيقة لتحميل اللغة العربية)</div>';
+ o.innerHTML='<div class="card" style="margin:12px 0">جاري قراءة الفاتورة... (أول مرة قد تستغرق دقيقة لتحميل اللغة العربية)</div>';
  try{const T=await loadT();const {data}=await T.recognize(await toCanvas(f),'ara+eng');showOcr(parse(data.text))}catch(e){o.innerHTML='<div class="card" style="margin:12px 0">تعذّرت القراءة التلقائية، أدخل البيانات يدويًا.</div>'}}
 function parse(t){t=dg(t);const L=t.split('\n').map(x=>x.trim()).filter(Boolean),r={},z=v=>String(v).padStart(2,'0');
  for(const m of t.matchAll(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/g)){if(+m[1]>=2000&&+m[2]<=12){r.date=`${m[1]}-${z(m[2])}-${z(m[3])}`;break}}
@@ -175,14 +226,14 @@ function parse(t){t=dg(t);const L=t.split('\n').map(x=>x.trim()).filter(Boolean)
  const T=[[/تسجيل|registration/i,'رسوم تسجيل'],[/تقديم|application/i,'رسوم تقديم'],[/اختبار|امتحان|exam|test/i,'رسوم اختبار'],[/كتب|book/i,'رسوم كتب'],[/شهادة|certificate/i,'رسوم شهادة'],[/مادة|مقرر|course|module/i,'رسوم مادة'],[/دراسي|tuition|fee/i,'رسوم دراسية']];
  const f=T.find(x=>x[0].test(t));if(f)r.fee_type=f[1];return r}
 function showOcr(r){const k=Object.keys(r).length;
- $('#ocr').innerHTML=`<div class="card" style="margin:12px 0;border-color:var(--hi)"><b>📖 البيانات المقروءة من الصورة (راجعها وعدّلها)</b>${k?'':'<p class="k">لم أتمكن من استخراج بيانات واضحة، أدخلها يدويًا.</p>'}<div class="f" style="margin:10px 0">${[['number','رقم الفاتورة'],['date','التاريخ (سنة-شهر-يوم)'],['institution','الجهة'],['amount','المبلغ'],['fee_type','نوع الرسوم']].map(a=>`<div><label>${a[1]}</label><input id="o_${a[0]}" value="${esc(r[a[0]]??'')}"></div>`).join('')}</div><button type="button" onclick="applyOcr()">استخدم هذه البيانات</button> <button type="button" class="g" onclick="$('#ocr').innerHTML=''">تجاهل</button><p class="k" style="margin:8px 0 0">لن يُحفظ شيء إلا بعد أن تضغط «حفظ الفاتورة».</p></div>`}
+ $('#ocr').innerHTML=`<div class="card" style="margin:12px 0;border-color:var(--hi)"><b>البيانات المقروءة من الصورة (راجعها وعدّلها)</b>${k?'':'<p class="k">لم أتمكن من استخراج بيانات واضحة، أدخلها يدويًا.</p>'}<div class="f" style="margin:10px 0">${[['number','رقم الفاتورة'],['date','التاريخ (سنة-شهر-يوم)'],['institution','الجهة'],['amount','المبلغ'],['fee_type','نوع الرسوم']].map(a=>`<div><label>${a[1]}</label><input id="o_${a[0]}" value="${esc(r[a[0]]??'')}"></div>`).join('')}</div><button type="button" onclick="applyOcr()">استخدم هذه البيانات</button> <button type="button" class="g" onclick="$('#ocr').innerHTML=''">تجاهل</button><p class="k" style="margin:8px 0 0">لن يُحفظ شيء إلا بعد أن تضغط «حفظ الفاتورة».</p></div>`}
 function applyOcr(){const g=k=>$('#o_'+k).value.trim(),st=(n,v)=>{if(v)document.querySelector(`[name=${n}]`).value=v};
  st('number',g('number'));st('pay_date',/^\d{4}-\d\d-\d\d$/.test(g('date'))?g('date'):'');st('institution',g('institution'));st('amount',g('amount'));if(FT.includes(g('fee_type')))st('fee_type',g('fee_type'));calc();$('#ocr').innerHTML=''}
 let books=[];
 const CH=900000,PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
 function shelf(l,del){if(!l.length)return '<div class="card"><p class="k" style="margin:0">لا توجد كتب بعد.</p></div>';
- return `<div class="books">${l.map(b=>`<div class="book" onclick="openBook('${b.id}')">${del&&!b.st?`<button class="bx" title="حذف" onclick="event.stopPropagation();delBook('${b.id}')">✕</button>`:''}${b.cover?`<div class="cv"><img src="${b.cover}" alt=""></div>`:`<div class="cv ph" style="background:linear-gradient(135deg,hsl(${hue(b.name)} 55% 38%),hsl(${(hue(b.name)+40)%360} 55% 26%))">${esc(b.name)}</div>`}<div class="bt">${esc(b.name)}</div></div>`).join('')}</div>`}
+ return `<div class="books">${l.map(b=>`<div class="book" onclick="openBook('${b.id}')">${del&&!b.st?`<button class="bx" title="حذف" onclick="event.stopPropagation();delBook('${b.id}')">&times;</button>`:''}${b.cover?`<div class="cv"><img src="${b.cover}" alt=""></div>`:`<div class="cv ph" style="background:linear-gradient(135deg,hsl(${hue(b.name)} 55% 38%),hsl(${(hue(b.name)+40)%360} 55% 26%))">${esc(b.name)}</div>`}<div class="bt">${esc(b.name)}</div></div>`).join('')}</div>`}
 function loginShelf(){const e=$('#lbooks');if(e)e.innerHTML=books.length?shelf(books,false):'<p class="k" style="color:#9db3bd">لا توجد كتب بعد.</p>'}
 async function loadBooks(){let fb=[],st=[];try{fb=(await getDocs(collection(DB,'books'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.created||0)-(a.created||0))}catch(e){}try{st=(await fetch('books.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json())).map((b,i)=>({id:'s'+i,name:b.name,cover:b.cover||'',url:b.file,st:1}))}catch(e){}books=[...st,...fb];if(document.body.classList.contains('out'))route()}
 let _pj;const loadPdfJs=()=>_pj||(_pj=new Promise((ok,no)=>{const e=document.createElement('script');e.src=PJ+'pdf.min.js';e.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PJ+'pdf.worker.min.js';ok(pdfjsLib)};e.onerror=no;document.head.appendChild(e)}));
@@ -207,7 +258,7 @@ async function rmBook(id){const s=await getDocs(query(collection(DB,'bookparts')
 async function delBook(id){const b=books.find(x=>x.id==id);if(!confirm('حذف كتاب «'+b.name+'» نهائيًا؟'))return;try{await rmBook(id);await loadBooks();route()}catch(x){err(x)}}
 async function openBook(id){const b=books.find(x=>x.id==id);if(!b)return;
  if(b.st){const u=encodeURI(b.url);$('#ob').innerHTML=`<h2>${esc(b.name)}</h2><iframe src="${u}"></iframe><p><a class="btn" href="${u}" target="_blank">فتح في تبويب جديد</a> <a class="btn g" href="${u}" download>تحميل</a> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`;$('#ov').style.display='flex';return}
- $('#ob').innerHTML='<p>⏳ جاري فتح الكتاب...</p>';$('#ov').style.display='flex';
+ $('#ob').innerHTML='<p>جاري فتح الكتاب...</p>';$('#ov').style.display='flex';
  try{const s=await getDocs(query(collection(DB,'bookparts'),where('book','==',id))),ps=s.docs.map(d=>d.data()).sort((a,b)=>a.i-b.i);
   if(ps.length!=b.parts)throw{message:'ملف الكتاب غير مكتمل'};
   const bp=ps.map(p=>{if(p.b)return p.b.toUint8Array();const t=atob(p.d),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u});
