@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14263d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="فواتير الدراسة">
 <title>أرشيف فواتير الدراسة</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0f2d3a;--bg:#f2f5f6;--card:#fff;--line:#dde4e7;--mut:#617580;--acc:#0d7c8f;--hi:#e8a317;--bad:#c0392b}
@@ -78,6 +79,7 @@ body{padding-top:52px}nav{top:52px;height:calc(100vh - 52px)}nav h1{display:none
 @media(max-width:760px){body{padding-top:calc(52px + env(safe-area-inset-top))}#top{height:calc(52px + env(safe-area-inset-top))}nav{top:auto;height:auto}#login .box{min-height:0;border-radius:12px;align-self:center}#login{align-items:center;padding:16px}}
 
 /* ===== Formal theme ===== */
+.lgi{height:44px;width:auto;display:block}
 :root{--ink:#14263d;--bg:#f4f6f9;--card:#fff;--line:#e0e6ee;--mut:#5a6a7e;--acc:#1d4f7c;--hi:#b08d3c;--bad:#b3261e;--ok:#1e7b4f}
 body{-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
 h2{font-size:24px;font-weight:700;letter-spacing:0;margin:0 0 18px}
@@ -130,10 +132,10 @@ dl dt{font-weight:500}
 </style>
 </head>
 <body>
-<div id="login" onclick="if(event.target==this)this.style.display='none'"><div class="box" style="max-width:340px"><p style="text-align:left;margin:0"><button class="g" style="padding:2px 10px;min-height:0" onclick="$('#login').style.display='none'">✕</button></p><h2 id="lt">تسجيل الدخول</h2>
+<div id="login" onclick="if(event.target==this)this.style.display='none'"><div class="box" style="max-width:340px"><p style="text-align:left;margin:0"><button class="g" style="padding:2px 10px;min-height:0" onclick="$('#login').style.display='none'">✕</button></p><img src="assets/lockup-brown.png" alt="نقطة توازن للاستشارات الهندسية" style="display:block;height:92px;width:auto;max-width:100%;border:0;border-radius:0;margin:0 auto 14px"><h2 id="lt">تسجيل الدخول</h2>
 <input id="le" type="email" placeholder="البريد الإلكتروني" style="margin-bottom:8px"><input id="lp" type="password" placeholder="كلمة المرور" onkeydown="if(event.key=='Enter')doLogin()">
 <p><button onclick="doLogin()" style="width:100%">دخول</button></p><p><button class="g" onclick="doLogin(1)" style="width:100%">إنشاء حساب (أول مرة فقط)</button></p></div></div>
-<header id="top"><b><span class="logo"></span>أرشيف فواتير الدراسة</b><button id="lg" onclick="topBtn()">دخول</button></header>
+<header id="top"><b><img class="lgi" src="assets/mark-white.png" alt="نقطة توازن للاستشارات الهندسية">أرشيف فواتير الدراسة</b><button id="lg" onclick="topBtn()">دخول</button></header>
 <nav><h1>أرشيف فواتير الدراسة</h1>
 <a class="au" href="#/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></i>الرئيسية</a><a class="au" href="#/archive"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i>أرشيف الفواتير</a><a class="au" href="#/add"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>إضافة فاتورة</a>
 <a href="#/library"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg></i>مكتبتي</a><a class="au" href="#/settings"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></i>الإعدادات</a></nav>
