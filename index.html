@@ -75,7 +75,7 @@ body{padding-top:52px}nav{top:52px;height:calc(100vh - 52px)}nav h1{display:none
 .cv.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;color:#fff;font-weight:700;font-size:14px;line-height:1.4}
 .bt{margin-top:8px;font-size:13px;text-align:center;line-height:1.4;word-break:break-word}
 .bx{position:absolute;top:4px;left:4px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:rgba(192,57,43,.92)}
-@media(max-width:760px){body{padding-top:calc(52px + env(safe-area-inset-top))}#top{height:calc(52px + env(safe-area-inset-top))}}
+@media(max-width:760px){body{padding-top:calc(52px + env(safe-area-inset-top))}#top{height:calc(52px + env(safe-area-inset-top))}nav{top:auto;height:auto}#login .box{min-height:0;border-radius:12px;align-self:center}#login{align-items:center;padding:16px}}
 </style>
 </head>
 <body>
@@ -240,12 +240,12 @@ async function show(id){const x=inv.find(i=>i.id==id);if(!x)return;const u=x.fil
  <p class="noprint"><button onclick="location.hash='#/add/${id}';$('#ov').style.display='none'">تعديل</button> ${x.file_name?`<button class="g" onclick="window.open('${u}','_blank')">تحميل</button> <button class="g" onclick="window.open('${u}').print()">طباعة</button>`:''} <button class="r" onclick="del('${id}')">حذف</button> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`;$('#ov').style.display='flex'}
 async function del(id){if(!confirm('حذف الفاتورة والملف نهائيًا؟'))return;const x=inv.find(i=>i.id==id);try{if(x.file_path)await deleteObject(ref(ST,x.file_path)).catch(()=>{});if(x.file_id)await deleteDoc(doc(DB,'files',x.file_id));await deleteDoc(doc(DB,'invoices',id));$('#ov').style.display='none';await load();route()}catch(e){err(e)}}
 function go(){route()}
-function route(){const h=location.hash.replace('#/','').split('/'),p=h[0]||'dash';if(!A.currentUser)p='library';$('#m').innerHTML=p=='add'?pages.form(h[1]):(pages[p]||pages.dash)();
+function route(){const h=location.hash.replace('#/','').split('/');let p=h[0]||'dash';if(!A.currentUser)p='library';$('#m').innerHTML=p=='add'?pages.form(h[1]):(pages[p]||pages.dash)();
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+(p=='dash'?'':p)))}
 addEventListener('hashchange',route);
 Object.assign(window,{$,flt,show,del,go,res,rep,csv,calc,saveInv,addTerm,delTerm,chPw,logout,doLogin,onPick,useCam,applyOcr,addBook,openBook,delBook,topBtn});
 loadBooks().catch(()=>{});
-onAuthStateChanged(A,async u=>{if(window._libBusy)return;if(u){document.body.classList.remove('out');$('#lg').textContent='خروج';$('#login').style.display='none';try{await load();await loadBooks().catch(()=>{})}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}route();const d=document.createElement('div');d.id='diag';d.style.cssText='position:fixed;bottom:70px;left:8px;right:8px;background:#fff8e1;border:1px solid #e8a317;border-radius:8px;padding:6px 10px;font-size:12px;z-index:20;direction:rtl';d.innerHTML=esc(window._diag||'')+' <a href="#" onclick="this.parentNode.remove();return false">إغلاق</a>';document.body.appendChild(d)}else{document.body.classList.add('out');$('#lg').textContent='دخول';inv=[];route()}});
+onAuthStateChanged(A,async u=>{if(window._libBusy)return;if(u){document.body.classList.remove('out');$('#lg').textContent='خروج';$('#login').style.display='none';try{await load();await loadBooks().catch(()=>{})}catch(x){window._diag='❌ '+(A.currentUser&&A.currentUser.email)+' — '+(x.code||'')+' '+(x.message||x);err(x)}route();}else{document.body.classList.add('out');$('#lg').textContent='دخول';inv=[];route()}});
 </script>
 </body>
 </html>
