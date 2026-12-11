@@ -276,7 +276,7 @@ tests(){if(!TC)fetch('tc.json').then(r=>r.json()).then(d=>{TC=d;if(location.hash
 home(){const a=!!A.currentUser,dn=a1All(),tcN=TC?Object.values(TC).filter(c=>!c.hidden).length:2;if(!TC)fetch('tc.json').then(r=>r.json()).then(d=>{TC=d}).catch(()=>{});
  const C=(href,ic,t,sub,meta,col)=>`<a class="hcard" href="${href}"><span class="hic">${icn(ic)}</span><span class="htx"><b>${t}</b><span class="k">${sub}</span>${meta?`<span class="hm">${meta}</span>`:''}</span></a>`;
  const y=new Date().getFullYear();
- return `<div class="hero"><img src="assets/mark-white.png" alt=""><div><h2>مكتبة نقطة توازن</h2><p>كتب وأكواد هندسية، فيديوهات، دورات تدريبية، وتعلّم اللغة الإنجليزية في مكان واحد.</p></div></div>
+ return `<div class="hero"><img src="assets/mark-white.png" alt=""><div><h2 style="margin:0">مكتبة نقطة توازن</h2></div></div>
  ${a?`<h3 class="hsec">الفواتير</h3><div class="hgrid h3">${C('#/dash','chart','لوحة الفواتير','الإجماليات والإحصائيات',`${inv.length} فاتورة · ${money(sum(inv.filter(x=>yr(x)==y)))} هذه السنة`,'linear-gradient(135deg,#5a6a7e,#2c3a4c)')}${C('#/archive','folder','أرشيف الفواتير','حسب السنة والشهر','','linear-gradient(135deg,#5a6a7e,#2c3a4c)')}${C('#/add','plus','إضافة فاتورة','صوّر أو ارفع فاتورة جديدة','','linear-gradient(135deg,#5a6a7e,#2c3a4c)')}</div>`:''}
  <h3 class="hsec">الأقسام</h3><div class="hgrid h3">
  ${C('#/library','ruler','المكتبة','الأكواد الهندسية والكتب',books.length?books.length+' كتاب':'','linear-gradient(135deg,#1d4f7c,#14263d)')}
