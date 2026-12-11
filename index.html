@@ -70,6 +70,10 @@ td:last-child button{width:100%}
 .pvc{direction:ltr;position:sticky;top:0;text-align:center;font-size:13px;color:var(--mut);margin:0 0 6px}
 .back{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:20;min-height:40px;padding:0 16px;border-radius:20px;background:var(--ink);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 #ob{padding-top:62px}
+.pq{font-size:20px;font-weight:600;margin:18px 0;line-height:1.5;text-align:left}.po{display:grid;gap:10px}.po button{text-align:left;font-size:16px;padding:12px 16px;justify-content:flex-start}
+.pt{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin-bottom:8px}.sm{min-height:32px;padding:0 12px;font-size:13px}
+.pb{height:8px;background:#e6ebf2;border-radius:4px;overflow:hidden;flex:1}.pb i{display:block;height:100%;background:var(--hi)}.pb.big{margin-bottom:6px}
+.pres{text-align:center}.plv{font-size:64px;font-weight:700;color:var(--acc);line-height:1.1}.pr{display:flex;align-items:center;gap:10px;margin:8px auto;max-width:420px}.pr b{width:30px}.pr span{width:36px;font-size:13px;color:var(--mut)}
 @media(min-width:900px){.box{max-width:980px}.dg{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start}}
 .sr{display:flex;gap:8px}.sr input{flex:1}.sr button{white-space:nowrap;padding:8px 12px}
 #login{background:rgba(10,30,40,.72);align-items:center}
@@ -230,7 +234,14 @@ reports(){setTimeout(rep);const ys=[...new Set(inv.map(yr))].sort().reverse();
 library(){const a=!!A.currentUser;return `<h2>المكتبة</h2>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة كتاب (PDF)</h3><div class="f"><div><label>ملفات PDF (اختر ملفًا أو عدة ملفات، كل ملف حتى 100MB، ويظهر الكتاب باسم ملفه)</label><input id="bf" type="file" accept=".pdf,application/pdf" multiple></div></div><p><button id="bb" onclick="addBook()">رفع الكتاب</button></p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3 style="margin-top:0">إضافة كتاب برابط Google Drive (للملفات الكبيرة)</h3><label>ارفع الملف على Drive واجعله «أي شخص لديه الرابط». ثم الصق في كل سطر: اسم الكتاب | الرابط</label><textarea id="dl" rows="3" placeholder="الكود السعودي للتربة | https://drive.google.com/file/d/..."></textarea><p style="margin-bottom:0"><button id="db" onclick="addDriveBooks()">إضافة بالرابط</button></p></div>`:'<p class="k">سجّل الدخول من الأعلى لإضافة كتب أو حذفها.</p>'}${shelf(books,a)}`},
 videos(){const a=!!A.currentUser;return `<h2>الفيديوهات</h2>${perm()}${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة فيديو</h3><label>الصق رابطًا في كل سطر (YouTube أو Google Drive). للعنوان اكتبه قبل الرابط هكذا: العنوان | الرابط</label><textarea id="vl" rows="3" placeholder="https://youtu.be/..."></textarea><p style="margin-bottom:0"><button id="vb" onclick="addVideos()">إضافة</button></p></div>`:''}${vgrid(videos,a)}`},
 courses(){const a=!!A.currentUser;return `<h2>دورات تدريبية</h2>${perm()}${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة دورة</h3><div class="f"><div><label>اسم الدورة *</label><input id="cn"></div><div><label>وصف مختصر (اختياري)</label><input id="cd"></div></div><p style="margin-bottom:0"><button onclick="addCourse()">إضافة الدورة</button></p></div>`:''}${courses.filter(c=>c.kind!='lang').length?`<div class="cgrid">${courses.filter(c=>c.kind!='lang').map(c=>`<a class="cc" href="#/course/${c.id}"><b>${esc(c.title)}</b>${c.desc?`<span class="k">${esc(c.desc)}</span>`:''}<span class="cn">${(c.lessons||[]).length} درس</span></a>`).join('')}</div>`:'<div class="card"><p class="k" style="margin:0">لا توجد دورات بعد.</p></div>'}`},
-languages(){const a=!!A.currentUser;return `<h2>تعلم لغة</h2>${perm()}${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة لغة</h3><div class="f"><div><label>اسم اللغة * (مثل: الإنجليزية)</label><input id="cn"></div><div><label>وصف مختصر (اختياري)</label><input id="cd"></div></div><p style="margin-bottom:0"><button onclick="addCourse('lang')">إضافة اللغة</button></p></div>`:''}${courses.filter(c=>c.kind=='lang').length?`<div class="cgrid">${courses.filter(c=>c.kind=='lang').map(c=>`<a class="cc" href="#/lang/${c.id}"><b>${esc(c.title)}</b>${c.desc?`<span class="k">${esc(c.desc)}</span>`:''}<span class="cn">${(c.lessons||[]).length} درس</span></a>`).join('')}</div>`:'<div class="card"><p class="k" style="margin:0">لا توجد لغات بعد.</p></div>'}`},
+placement(){
+ const N=PQ.length;
+ if(PT.i<0)return `<h2>اختبار تحديد مستوى اللغة الإنجليزية</h2><div class="card"><p>اختبار من <b>${N} سؤالًا</b> يبدأ سهلًا ثم يصعب تدريجيًا، ويحدد مستواك وفق التصنيف الدولي (A1 إلى C1). يستغرق نحو 10 دقائق.</p><p class="k">أجب دون الاستعانة بقاموس أو ترجمة، وإذا لم تعرف الإجابة اختر أقرب خيار.</p><p style="margin-bottom:0"><button onclick="ptStart()">ابدأ الاختبار</button> <a class="btn g" href="#/languages">رجوع</a></p></div>`;
+ if(PT.i>=N){const sc=PT.a.reduce((x,y)=>x+y,0);let lv=PL[0];for(const l of PL)if(sc>=l[2])lv=l;const by=PL.map(l=>{const idx=PQ.map((q,k)=>q[0]==l[0]?k:-1).filter(k=>k>=0),g=idx.reduce((x,k)=>x+PT.a[k],0);return `<div class="pr"><b>${l[0]}</b><div class="pb"><i style="width:${Math.round(g/idx.length*100)}%"></i></div><span>${g}/${idx.length}</span></div>`}).join('');
+  return `<h2>نتيجة الاختبار</h2><div class="card pres"><div class="plv">${lv[0]}</div><h3 style="margin:4px 0">${lv[1]}</h3><p class="k" style="margin:0 0 6px">نتيجتك: ${sc} من ${N}</p><p>${lv[3]}</p>${by}<p style="margin-bottom:0;margin-top:16px"><a class="btn" href="#/languages">ابدأ التعلم</a> <button class="g" onclick="ptStart()">إعادة الاختبار</button></p></div><p class="k">هذا اختبار تقريبي لمساعدتك على اختيار نقطة البداية، وليس شهادة رسمية.</p>`}
+ const q=PQ[PT.i];
+ return `<h2>اختبار المستوى</h2><div class="card"><div class="pt"><span>سؤال ${PT.i+1} من ${N}</span>${PT.i?'<button class="g sm" onclick="ptBack()">السابق</button>':''}</div><div class="pb big"><i style="width:${Math.round(PT.i/N*100)}%"></i></div><p class="pq" dir="ltr">${esc(q[1])}</p><div class="po" dir="ltr">${PT.o.map((o,k)=>`<button class="g" onclick="ptAns(${k})">${esc(q[2][o])}</button>`).join('')}</div></div>`},
+languages(){const a=!!A.currentUser;return `<h2>تعلم لغة</h2>${perm()}<a class="cc" href="#/placement" style="margin-bottom:16px"><b>اختبر مستواك في اللغة الإنجليزية</b><span class="k">اختبار سريع من 30 سؤالًا يحدد مستواك من A1 إلى C1</span></a>${a?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">إضافة لغة</h3><div class="f"><div><label>اسم اللغة * (مثل: الإنجليزية)</label><input id="cn"></div><div><label>وصف مختصر (اختياري)</label><input id="cd"></div></div><p style="margin-bottom:0"><button onclick="addCourse('lang')">إضافة اللغة</button></p></div>`:''}${courses.filter(c=>c.kind=='lang').length?`<div class="cgrid">${courses.filter(c=>c.kind=='lang').map(c=>`<a class="cc" href="#/lang/${c.id}"><b>${esc(c.title)}</b>${c.desc?`<span class="k">${esc(c.desc)}</span>`:''}<span class="cn">${(c.lessons||[]).length} درس</span></a>`).join('')}</div>`:'<div class="card"><p class="k" style="margin:0">لا توجد لغات بعد.</p></div>'}`},
 lang(id){return pages.course(id,'lang')},
 course(id,k){const bk=k=='lang'?'#/languages':'#/courses';const c=courses.find(x=>x.id==id);if(!c)return `<h2>غير موجود</h2><a class="btn g" href="${bk}">رجوع</a>`;const a=!!A.currentUser,ls=c.lessons||[];
  return `<div class="hd"><h2>${esc(c.title)}</h2><a class="btn g" href="${bk}">${k=='lang'?'كل اللغات':'كل الدورات'}</a></div>${c.desc?`<p class="k" style="margin-top:-8px">${esc(c.desc)}</p>`:''}<div class="cw"><div id="cplayer" class="card"><p class="k" style="margin:0">اختر درسًا من القائمة لتشغيله.</p></div><div class="card cl">${ls.length?ls.map((l,i)=>`<div class="ls" data-i="${i}" onclick="playLesson('${c.id}',${i})"><span class="ln">${i+1}</span><span class="lt">${esc(l.title)}</span>${a?`<button class="bx2" title="حذف الدرس" onclick="event.stopPropagation();delLesson('${c.id}',${i})">&times;</button>`:''}</div>`).join(''):'<p class="k" style="margin:0">لا توجد دروس بعد.</p>'}</div></div>${a?`<div class="card" style="margin-top:16px"><h3 style="margin-top:0">إضافة دروس</h3><label>الصق رابطًا في كل سطر (YouTube أو Google Drive). للعنوان اكتبه قبل الرابط هكذا: العنوان | الرابط</label><textarea id="ll" rows="4"></textarea><p style="margin-bottom:0"><button id="lb" onclick="addLessons('${c.id}')">إضافة الدروس</button> <button class="r" onclick="delCourse('${c.id}')">حذف الدورة</button></p></div>`:''}`},
@@ -355,6 +366,43 @@ async function addLessons(cid){const rows=parseLines($('#ll').value);if(!rows.le
   const t=r.t||(r.m.kind=='yt'?await ytTitle(r.m.id):'')||('الدرس '+((c.lessons||[]).length+add.length+1));add.push({title:t,kind:r.m.kind,vid:r.m.id})}
  try{if(add.length)await updateDoc(doc(DB,'courses',cid),{lessons:[...(c.lessons||[]),...add]});await loadMedia();route();alert('تمت إضافة '+add.length+' من '+rows.length+(bad.length?'\nلم يُضف:\n'+bad.join('\n'):''))}catch(x){err(x);bt.disabled=false;bt.textContent='إضافة الدروس'}}
 async function delLesson(cid,i){const c=courses.find(x=>x.id==cid),l=c.lessons[i];if(!confirm('حذف الدرس «'+l.title+'»؟'))return;try{await updateDoc(doc(DB,'courses',cid),{lessons:c.lessons.filter((_,k)=>k!=i)});await loadMedia();route()}catch(x){err(x)}}
+const PQ=[
+["A1","She ___ a teacher.",["am","is","are","be"],1],
+["A1","I ___ coffee every morning.",["drink","drinks","drinking","am drink"],0],
+["A1","___ is your name?",["What","Where","When","Who"],0],
+["A1","There ___ two books on the table.",["is","are","be","am"],1],
+["A1","This is ___ apple.",["a","an","the","some"],1],
+["A1","They ___ from Saudi Arabia.",["is","am","are","be"],2],
+["A2","Yesterday I ___ to the market.",["go","went","goes","going"],1],
+["A2","He is ___ than his brother.",["tall","taller","tallest","more tall"],1],
+["A2","We ___ watching TV now.",["are","is","do","have"],0],
+["A2","I don't have ___ money.",["some","any","a","many"],1],
+["A2","What time ___ the shop open?",["do","does","is","are"],1],
+["A2","I'm good ___ cooking.",["at","in","on","for"],0],
+["B1","If it rains tomorrow, we ___ at home.",["stay","will stay","would stay","stayed"],1],
+["B1","I haven't seen him ___ last week.",["for","since","during","from"],1],
+["B1","She asked me where ___.",["I lived","did I live","I do live","lived I"],0],
+["B1","The book ___ by millions of people.",["read","is read","reads","is reading"],1],
+["B1","You ___ smoke here. It's forbidden.",["mustn't","don't have to","may not to","not must"],0],
+["B1","I used to ___ football when I was young.",["play","playing","played","plays"],0],
+["B2","If I ___ more time, I would learn another language.",["have","had","would have","will have"],1],
+["B2","By the time we arrived, the film ___.",["already started","had already started","has already started","was already start"],1],
+["B2","He denied ___ the money.",["to take","taking","take","to taking"],1],
+["B2","I wish I ___ speak French.",["can","could","will","would"],1],
+["B2","She is looking forward ___ you.",["to meet","to meeting","meeting","for meeting"],1],
+["B2","Not only ___ late, but he also forgot the documents.",["he was","was he","he is","did he"],1],
+["C1","Had I known about the delay, I ___ earlier.",["would leave","would have left","will leave","had left"],1],
+["C1","The results were ___ to what we had expected.",["contrary","contradict","opposed","against"],0],
+["C1","She spoke so quietly that her words were barely ___.",["audible","audience","auditory","audio"],0],
+["C1","Hardly ___ the room when the phone rang.",["he had entered","had he entered","he entered","did he enter"],1],
+["C1","It's high time you ___ a decision.",["make","made","will make","have to make"],1],
+["C1","The committee ___ the proposal on the grounds that it was too costly.",["turned down","turned off","turned out","turned up"],0]];
+const PL=[["A1","مبتدئ",0,"تعرف الأساسيات: التعريف بنفسك وجملًا بسيطة جدًا. ابدأ بالمفردات اليومية والجمل القصيرة."],["A2","ابتدائي",9,"تفهم جملًا شائعة وتتحدث عن أمور يومية. ركّز على الأزمنة البسيطة وتوسيع المفردات."],["B1","متوسط",15,"تتدبّر أمورك في أغلب المواقف اليومية وتعبّر عن آرائك. ركّز على القواعد المتوسطة والمحادثة."],["B2","فوق المتوسط",21,"تتواصل بطلاقة وتفهم نصوصًا معقدة. ركّز على الدقة والتعابير والكتابة الرسمية."],["C1","متقدم",27,"تستخدم الإنجليزية بمرونة وبدقة عالية في العمل والدراسة. ركّز على الصقل والأسلوب."]];
+let PT={i:-1,a:[],o:[]};
+function ptStart(){PT={i:0,a:[],o:[]};ptOpt();route()}
+function ptOpt(){const q=PQ[PT.i];if(!q)return;const ix=q[2].map((_,k)=>k);for(let k=ix.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[ix[k],ix[j]]=[ix[j],ix[k]]}PT.o=ix}
+function ptAns(k){const q=PQ[PT.i];PT.a.push(PT.o[k]==q[3]?1:0);PT.i++;if(PT.i<PQ.length)ptOpt();route();scrollTo(0,0)}
+function ptBack(){if(PT.i>0){PT.i--;PT.a.pop();ptOpt();route()}}
 const rd=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
 async function packFile(f,ext){
  if(ext=='pdf'){if(f.size>650000)throw{message:'ملف PDF كبير (الحد 650KB). ارفع صورة بدلًا منه أو صغّر الملف'};return rd(f)}
@@ -381,10 +429,10 @@ async function show(id){const x=inv.find(i=>i.id==id);if(!x)return;const u=x.fil
  <p class="noprint"><button onclick="location.hash='#/add/${id}';closeOv()">تعديل</button> ${x.file_name?`<button class="g" onclick="window.open('${u}','_blank')">تحميل</button> <button class="g" onclick="window.open('${u}').print()">طباعة</button>`:''} <button class="r" onclick="del('${id}')">حذف</button> <button class="g" onclick="$('#ov').style.display='none'">إغلاق</button></p>`;$('#ov').style.display='flex'}
 async function del(id){if(!confirm('حذف الفاتورة والملف نهائيًا؟'))return;const x=inv.find(i=>i.id==id);try{if(x.file_path)await deleteObject(ref(ST,x.file_path)).catch(()=>{});if(x.file_id)await deleteDoc(doc(DB,'files',x.file_id));await deleteDoc(doc(DB,'invoices',id));$('#ov').style.display='none';await load();route()}catch(e){err(e)}}
 function go(){route()}
-function route(){const h=location.hash.replace('#/','').split('/');let p=h[0]||'dash';if(!A.currentUser&&!['library','videos','courses','course','languages','lang'].includes(p))p='library';$('#m').innerHTML=p=='add'?pages.form(h[1]):(pages[p]||pages.dash)(h[1]);
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+(p=='dash'?'':p=='course'?'courses':p=='lang'?'languages':p)))}
+function route(){const h=location.hash.replace('#/','').split('/');let p=h[0]||'dash';if(!A.currentUser&&!['library','videos','courses','course','languages','lang','placement'].includes(p))p='library';$('#m').innerHTML=p=='add'?pages.form(h[1]):(pages[p]||pages.dash)(h[1]);
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#/'+(p=='dash'?'':p=='course'?'courses':p=='lang'||p=='placement'?'languages':p)))}
 addEventListener('hashchange',route);
-Object.assign(window,{$,flt,show,del,go,res,rep,csv,calc,saveInv,addTerm,delTerm,chPw,logout,doLogin,onPick,useCam,applyOcr,addBook,openBook,delBook,topBtn,editBook,saveBook,addDriveBooks,addVideos,playVideo,delVideo,closeOv,addCourse,delCourse,playLesson,addLessons,delLesson});
+Object.assign(window,{$,flt,show,del,go,res,rep,csv,calc,saveInv,addTerm,delTerm,chPw,logout,doLogin,onPick,useCam,applyOcr,addBook,openBook,delBook,topBtn,editBook,saveBook,addDriveBooks,ptStart,ptAns,ptBack,addVideos,playVideo,delVideo,closeOv,addCourse,delCourse,playLesson,addLessons,delLesson});
 {const a=cget('books'),b=cget('videos'),c=cget('courses');if(a)books=a;if(b)videos=b;if(c)courses=c;if(a||b||c)route()}
 loadBooks().catch(()=>{});loadMedia();
 onAuthStateChanged(A,async u=>{if(window._libBusy)return;if(u&&(u.email||'').toLowerCase()!=OWNER){$('#login').style.display='none';await signOut(A);alert('هذا الحساب غير مصرّح له بالدخول');return}
