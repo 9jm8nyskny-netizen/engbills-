@@ -244,7 +244,7 @@ courses(){const a=!!A.currentUser;return `<h2>دورات تدريبية</h2>${pe
 a1(n){
  if(!A1){fetch('a1.json').then(r=>r.json()).then(d=>{A1=d;route()}).catch(()=>{$('#m').innerHTML='<div class="card"><p>تعذّر تحميل الكورس، حدّث الصفحة.</p></div>'});return '<p class="k">Loading…</p>'}
  const done=a1p();
- if(n==null||n===''){const pc=Math.round(done.length/A1.length*100);return `<div class="hd"><h2>English for Everyday Conversation — Level 1</h2><a class="btn g" href="#/languages">رجوع</a></div><div class="card" dir="ltr" style="text-align:left"><p style="margin-top:0">A 20-lesson speaking course for beginners who know the alphabet and some words. Every lesson has a real conversation, key phrases, a short grammar tip, exercises, a role-play where <b>you speak</b> with the microphone, and videos on the topic.</p><div class="pr" style="max-width:none;margin:0"><div class="pb"><i style="width:${pc}%"></i></div><span style="width:auto">${done.length} / ${A1.length} lessons</span></div></div><div class="a1g" dir="ltr">${A1.map((l,i)=>`<a class="a1c ${done.includes(i)?'dn':''}" href="#/a1/${i}"><span class="ln">${done.includes(i)?'✔':i+1}</span><span><b>${esc(l.t)}</b><span class="k">${esc(l.goal)}</span></span></a>`).join('')}</div><p class="k">Your progress is saved on this device only.</p>`}
+ if(n==null||n===''){const pc=Math.round(done.length/A1.length*100);return `<div class="hd"><h2>English for Everyday Conversation — Level 1</h2><a class="btn g" href="#/languages">رجوع</a></div><div class="card" dir="ltr" style="text-align:left"><p style="margin-top:0">A 20-lesson speaking course for beginners who know the alphabet and some words. Every lesson has a real conversation, key phrases, a short grammar tip, exercises, a role-play where <b>you speak</b> with the microphone, and videos on the topic.</p><div class="pr" style="max-width:none;margin:0"><div class="pb"><i style="width:${pc}%"></i></div><span style="width:auto">${done.length} / ${A1.length} lessons</span></div></div><div class="a1g" dir="ltr">${A1.map((l,i)=>`<a class="a1c ${done.includes(i)?'dn':''}" href="#/a1/${i}"><span class="ln">${done.includes(i)?'✔':i+1}</span><span><b>${esc(l.t)}</b><span class="k">${esc(l.goal)}</span></span></a>`).join('')}</div><p class="k">Your progress is saved on this device only. 🔊 Partner speaks with a female voice and “You” with a male voice. For the most natural voices use Microsoft Edge or Google Chrome.</p>`}
  n=+n;const x=A1[n];if(!x)return '<h2>Not found</h2>';if(A1L.n!==n)a1Prep(n);
  const S=(k,t,b)=>`<div class="card a1s" dir="ltr"><h3><span class="sn">${k}</span>${t}</h3>${b}</div>`;
  return `<div class="hd" dir="ltr"><h2 style="text-align:left">Lesson ${n+1}: ${esc(x.t)}</h2><a class="btn g" href="#/a1">All lessons</a></div><p class="k" dir="ltr" style="text-align:left;margin-top:-6px">🎯 Goal: ${esc(x.goal)}${done.includes(n)?` · <b style="color:var(--ok)">✔ Completed</b> <button class="g sm" onclick="a1Undo(${n})">Reset</button>`:''}</p>
@@ -437,7 +437,7 @@ function ptTap(k){PT.sel.push(k);route()}
 function ptUntap(j){PT.sel.splice(j,1);route()}
 function ptSubmit(){const q=PQ[PT.i],t=PT.sel.map(k=>q.w[PT.o[k]]).join(' ');ptNext(q.ok.some(x=>x.replace(/[.!?]$/,'').toLowerCase()==t.toLowerCase()))}
 function ptBack(){if(PT.i>0){PT.i--;PT.a.pop();ptPrep();route()}}
-function ptSay(){const q=PQ[PT.i];try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q.au);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){PT.tx=1;route()}}
+function ptSay(){const q=PQ[PT.i];try{speechSynthesis.cancel();const u=voiceUp(q.au,'A');u.rate=.88;speechSynthesis.speak(u)}catch(e){PT.tx=1;route()}}
 const nw=t=>t.toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
 function spScore(tg,h){const t=nw(tg),pool=nw(h),m={};pool.forEach(w=>m[w]=(m[w]||0)+1);let c=0;t.forEach(w=>{if(m[w]>0){c++;m[w]--}});return c/t.length}
 function ptMic(){const q=PQ[PT.i];if(!SRC){PT.self=1;route();return}try{const r=new SRC();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;PT.sp='listen';PT.tries++;route();
@@ -448,14 +448,20 @@ function ptSpNext(){ptNext(PT.best>=.7)}
 function ptSelf(){PT.self=1;route()}
 function ptTx(){PT.tx=1;route()}
 function ptResult(){const by={};SK.forEach(([k])=>by[k]={n:0,c:0});PQ.forEach((q,i)=>{by[q.s].n++;by[q.s].c+=PT.a[i]});let tot=0;const res=SK.map(([k,nm])=>{const f=by[k].c/by[k].n,ix=Math.max(0,Math.min(4,Math.floor(f*5+1e-9)-1));tot+=ix;return{k,nm,ix,c:by[k].c,n:by[k].n}});return{res,ov:Math.max(0,Math.min(4,Math.round(tot/res.length)))}}
+let VS=[];const loadVS=()=>{try{VS=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}};try{loadVS();speechSynthesis.onvoiceschanged=loadVS}catch(e){}
+const FEM=/female|woman|samantha|victoria|karen|moira|tessa|fiona|serena|aria|jenny|michelle|emma|ava|allison|susan|zira|libby|sonia|natasha|salli|joanna|kendra|kimberly|ivy|nicky|shelley|sandy|catherine|hazel|ana\b|clara|sara|nancy|amber|ashley|cora|elizabeth|jane|google us english$/i;
+const MAL=/\bmale|daniel|alex\b|fred|aaron|arthur|guy|davis|eric|ryan|christopher|brian|roger|mark|david|george|james|matthew|joey|justin|oliver|rishi|thomas|evan|nathan|reed|gordon|andrew|brandon|jason|tony|steffan|william|liam|google uk english male/i;
+const gOf=v=>FEM.test(v.name)?'f':MAL.test(v.name)?'m':'';
+function bestVoice(g){if(!VS.length)loadVS();let best=null,bs=-1;for(const v of VS){let sc=0;if(/natural|neural|online|premium|enhanced/i.test(v.name))sc+=6;if(/google/i.test(v.name))sc+=3;if(/en[-_]US/i.test(v.lang))sc+=2;else if(/en[-_]GB/i.test(v.lang))sc+=1;if(!v.localService)sc+=1;const vg=gOf(v);if(g&&vg==g)sc+=10;else if(g&&vg&&vg!=g)sc-=10;if(sc>bs){bs=sc;best=v}}return best}
+function voiceUp(t,who){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;const g=who=='B'?'m':'f',v=bestVoice(g);if(v){u.voice=v;u.lang=v.lang;if(gOf(v)!=g)u.pitch=g=='m'?.8:1.15}else u.pitch=g=='m'?.8:1.15;return u}
 let A1=null,A1L={n:-1};
 const a1p=()=>{try{return JSON.parse(localStorage.getItem('a1p')||'[]')}catch(e){return[]}};
 function a1Done(n){const d=a1p();if(!d.includes(n)){d.push(n);try{localStorage.setItem('a1p',JSON.stringify(d))}catch(e){}}}
 function a1Undo(n){try{localStorage.setItem('a1p',JSON.stringify(a1p().filter(x=>x!=n)))}catch(e){}route()}
 const shuf=n=>{const ix=[...Array(n).keys()];for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[ix[k],ix[j]]=[ix[j],ix[k]]}return ix};
-function tts(t,who){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;if(who=='A')u.pitch=1.15;speechSynthesis.speak(u);return u}catch(e){alert('الصوت غير مدعوم في هذا المتصفح')}}
-function a1Say(i,j){const x=A1[A1L.n];if(i=='v')tts(x.vocab[j]);else tts(x.dlg[i][1],x.dlg[i][0])}
-function a1PlayAll(){const d=A1[A1L.n].dlg;let k=0;speechSynthesis.cancel();const nx=()=>{if(k>=d.length)return;const u=new SpeechSynthesisUtterance(d[k][1]);u.lang='en-US';u.rate=.85;if(d[k][0]=='A')u.pitch=1.15;u.onend=()=>{k++;setTimeout(nx,350)};speechSynthesis.speak(u)};nx()}
+function tts(t,who){try{speechSynthesis.cancel();const u=voiceUp(t,who||'A');speechSynthesis.speak(u);return u}catch(e){alert('الصوت غير مدعوم في هذا المتصفح')}}
+function a1Say(i,j){const x=A1[A1L.n];if(i=='v')tts(x.vocab[j],'A');else tts(x.dlg[i][1],x.dlg[i][0])}
+function a1PlayAll(){const d=A1[A1L.n].dlg;let k=0;speechSynthesis.cancel();const nx=()=>{if(k>=d.length)return;const u=voiceUp(d[k][1],d[k][0]);u.onend=()=>{k++;setTimeout(nx,350)};speechSynthesis.speak(u)};nx()}
 function listen(cb){if(!SRC){cb(null,'nosupport');return}try{const r=new SRC();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;let got=0;r.onresult=e=>{got=1;cb([...e.results[0]].map(a=>a.transcript))};r.onerror=e=>{got=1;cb(null,e.error)};r.onend=()=>{if(!got)cb(null,'no-speech')};r.start()}catch(e){cb(null,'err')}}
 const micErr=e=>e=='nosupport'?'التعرف على الصوت غير مدعوم في هذا المتصفح، استخدم Chrome أو Edge.':e=='no-speech'?'لم أسمع صوتًا، حاول مرة أخرى.':'تعذّر استخدام الميكروفون. اسمح للموقع باستخدامه ثم حاول مرة أخرى.';
 function a1Prep(n){const x=A1[n];A1L={n,qo:x.ex.map(e=>shuf(e.o.length)),qa:{},wo:shuf(x.ord.w.length),ws:[],wr:null,rp:0,rs:{},fr:{}}}
